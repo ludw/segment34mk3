@@ -202,33 +202,43 @@ class GraphRenderer {
         }
 
         dc.setColor(themeColors[clock], Graphics.COLOR_TRANSPARENT);
-        for(var i = 0; i < data.size(); i++) {
-            if(data[i] == -1) { continue; } // gap (e.g. stress not measurable)
-            if(_propGraphData == 7) {
-                dc.setColor(getStressColor(data[i]), Graphics.COLOR_TRANSPARENT);
+        // Everything that is the same for all bars is worked out before the loop:
+        // this runs for every bar on every second while the watch is awake.
+        var count = data.size();
+        var stackedCount = data2 != null ? data2.size() : 0;
+        var isStress = _propGraphData == 7;
+        var isDaily = _propGraphData >= 8;
+        var bottom = y + h;
+        var step = bw + bs;
+        var bar_x = graphLeft - step;
+        for(var i = 0; i < count; i++) {
+            bar_x += step;
+            var value = data[i];
+            if(value == -1) { continue; } // gap (e.g. stress not measurable)
+            if(isStress) {
+                dc.setColor(getStressColor(value), Graphics.COLOR_TRANSPARENT);
             }
-            var bar_x = graphLeft + i * (bw + bs);
-            if(_propGraphData >= 8 && data[i] == 0) {
+            if(isDaily && value == 0) {
                 // Zero value: draw a 1px stub
                 dc.setColor(themeColors[dateDim], Graphics.COLOR_TRANSPARENT);
-                dc.fillRectangle(bar_x, y + h - 1, bw, 1);
+                dc.fillRectangle(bar_x, bottom - 1, bw, 1);
                 dc.setColor(themeColors[clock], Graphics.COLOR_TRANSPARENT);
                 continue;
             }
-            var bar_height = Math.round(data[i] / scale).toNumber();
-            if(data2 != null && i < data2.size() && data2[i] > 0) {
+            var bar_height = Math.round(value / scale).toNumber();
+            if(i < stackedCount && data2[i] > 0) {
                 // Stacked bar: bottom = moderate (date color), top = vigorous (clock color)
                 var vigorous_height = Math.round(data2[i] / scale).toNumber();
                 if(vigorous_height > bar_height) { vigorous_height = bar_height; }
                 var moderate_height = bar_height - vigorous_height;
                 if(moderate_height > 0) {
                     dc.setColor(themeColors[date], Graphics.COLOR_TRANSPARENT);
-                    dc.fillRectangle(bar_x, y + h - bar_height, bw, moderate_height);
+                    dc.fillRectangle(bar_x, bottom - bar_height, bw, moderate_height);
                 }
                 dc.setColor(themeColors[clock], Graphics.COLOR_TRANSPARENT);
-                dc.fillRectangle(bar_x, y + h - vigorous_height, bw, vigorous_height);
+                dc.fillRectangle(bar_x, bottom - vigorous_height, bw, vigorous_height);
             } else {
-                dc.fillRectangle(bar_x, y + (h - bar_height), bw, bar_height);
+                dc.fillRectangle(bar_x, bottom - bar_height, bw, bar_height);
             }
         }
     }
@@ -443,7 +453,22 @@ class GraphRenderer {
         var secsPerSlot = windowSecs / _targetWidth;
         if (secsPerSlot <= 0) { secsPerSlot = 1; }
         var isStress = (dataSource == 5 or dataSource == 7);
-        var diff = max - yMinRaw;
+        // Every source maps a sample to (reading - base) / range * 100.
+        var isHeartRate = (dataSource == 2);
+        var base = 0;
+        var range = max;
+        if(isHeartRate) {
+            base = hrMin;
+            range = max - hrMin;
+            if(range < 0) { range = 0; }
+        } else if(dataSource == 1 or dataSource == 4) {
+            base = yMinRaw;
+            range = max - yMinRaw;
+        } else if(dataSource == 3) {
+            base = 50.0;
+            range = 50.0;
+        }
+        var lastSlot = _targetWidth - 1;
 
         // ORDER_OLDEST_FIRST: older samples write first, newer samples overwrite → newest wins per slot.
         var ret = [] as Array<Number>;
@@ -453,28 +478,14 @@ class GraphRenderer {
         while(sample != null) {
             var slot = (sample.when.value() - windowStartEpoch) / secsPerSlot;
             if(slot < 0) { slot = 0; }
-            if(slot >= _targetWidth) { slot = _targetWidth - 1; }
+            else if(slot > lastSlot) { slot = lastSlot; }
 
-            var normalized = -1;
-            if(dataSource == 2) {
-                if(sample.data != null and sample.data != 0 and sample.data < 255) {
-                    var hrRange = max - hrMin;
-                    normalized = hrRange > 0 ? Math.round((sample.data.toFloat() - hrMin) / hrRange * 100).toNumber() : 0;
-                    if(normalized < 0) { normalized = 0; }
-                }
-            } else if(dataSource == 1 or dataSource == 4) {
-                if(sample.data != null) {
-                    normalized = diff != 0 ? Math.round((sample.data.toFloat() - yMinRaw) / diff * 100).toNumber() : 0;
-                }
-            } else if(dataSource == 3) {
-                if(sample.data != null) {
-                    normalized = Math.round((sample.data.toFloat() - 50.0) / 50.0 * 100).toNumber();
-                }
-            } else {
-                if(sample.data != null) {
-                    normalized = max != 0 ? Math.round(sample.data.toFloat() / max * 100).toNumber() : 0;
-                }
-                // for stress, null data stays -1 (not measurable — explicit gap)
+            var reading = sample.data;
+            var normalized = -1; // stays -1 without a reading (for stress: an explicit gap)
+            // Heart rate reports 0 or >= 255 when there is no reading.
+            if(reading != null and (!isHeartRate or (reading != 0 and reading < 255))) {
+                normalized = range != 0 ? Math.round((reading.toFloat() - base) / range * 100).toNumber() : 0;
+                if(isHeartRate and normalized < 0) { normalized = 0; }
             }
 
             if(normalized >= 0 or isStress) {
