@@ -1250,9 +1250,7 @@ class Segment34View extends WatchUi.WatchFace {
         } else {
             // Garmin provider: original behavior unchanged.
             wxError = null;
-            if ((Weather has :getCurrentConditions) && Weather.getCurrentConditions() != null) {
-                try { weatherStorage.store(); } catch(e) {}
-            }
+            try { weatherStorage.store(); } catch(e) {} // does nothing without current conditions
             try { weatherCondition = weatherStorage.read(); } catch(e) {}
         }
         cachedTempUnit = weatherHelper.getTempUnit(propTempUnit);

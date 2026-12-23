@@ -19,7 +19,7 @@ class WeatherDisplayHelper {
     hidden var _is24H as Boolean = false;
     hidden var _hourFormat as Number = 0;
 
-    // Cached weather condition string (invalidated by update())
+    // Cached weather condition string (reloaded only when the condition changes)
     hidden var _cachedConditionStr as String? = null;
     hidden var _cachedConditionIdx as Number = -1;
     hidden var _rain as Array? = null;
@@ -52,8 +52,6 @@ class WeatherDisplayHelper {
         _precipAmountUnit = precipAmountUnit;
         _is24H = is24H;
         _hourFormat = hourFormat;
-        _cachedConditionStr = null;
-        _cachedConditionIdx = -1;
         _cachedSunriseStr = null;
         _cachedSunsetStr = null;
         _maxUvNext8h = null;
