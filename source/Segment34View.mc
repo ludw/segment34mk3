@@ -1075,16 +1075,17 @@ class Segment34View extends WatchUi.WatchFace {
         if(!propAlwaysShowSeconds) { return; }
         doesPartialUpdate = true;
 
-        var now = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+        // Runs every second against a tight power budget: getClockTime() is far cheaper
+        // than building a Gregorian date just to read the seconds.
+        var seconds = System.getClockTime().sec.format("%02d");
+        var right = baseX + halfClockWidth - textSideAdj;
         var y1 = baseY + halfClockHeight + marginY;
 
-        var seconds = now.sec.format("%02d");
-
-        dc.setClip(baseX + halfClockWidth - textSideAdj - secondsClipWidth, y1, secondsClipWidth, smallDataHeight + 1);
+        dc.setClip(right - secondsClipWidth, y1, secondsClipWidth, smallDataHeight + 1);
         dc.setColor(theme.colors[bg], theme.colors[bg]);
         dc.clear();
         dc.setColor(theme.colors[date], Graphics.COLOR_TRANSPARENT);
-        dc.drawText(baseX + halfClockWidth - textSideAdj, y1, fontSmallData, seconds, Graphics.TEXT_JUSTIFY_RIGHT);
+        dc.drawText(right, y1, fontSmallData, seconds, Graphics.TEXT_JUSTIFY_RIGHT);
     }
 
     // === UPDATE VALUES ===
