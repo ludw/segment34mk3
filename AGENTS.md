@@ -31,9 +31,18 @@ java -Xms1g -Dfile.encoding=UTF-8 -Dapple.awt.UIElement=true -jar "$SDK/bin/monk
 open "$SDK/bin/ConnectIQ.app"   # start the simulator if it isn't running (macOS)
 "$SDK/bin/monkeydo" bin/test.prg fenix7 -t
 ```
-Tests live in `source/*Test.mc` (e.g. `OpenWeatherServiceTest.mc`, `CelestialCalcTest.mc`) and are annotated with `(:test)`. Each test is a standalone function returning `Boolean`.
+Tests live in `source/*Test.mc` (e.g. `OpenWeatherServiceTest.mc`, `CelestialCalcTest.mc`) and are annotated with `(:test)`. Each test is a standalone function returning `Boolean`. Run them before and after a change, on `fenix7` and, for the low power screen, on an AMOLED watch (`fenix847mm`). The square screen tests (`(:test, :Square)`) need `venux1`.
 
-Note: Most of the code doesn't have tests; a lot of it is hard to test as mocking every Garmin API is not feasible. Use tests when writing complex logic that can be easily isolated.
+`source/TestSupportTest.mc` has what most tests need:
+
+- `TestView`: the watchface, drawn into a `RecordingDc` that remembers what was drawn
+- `TestSettings`: every setting at its default plus the ones the test names. Add new settings to its `defaults()`.
+- `TestStorage`: weather and counters as the watchface stores them. `clear()` wipes the simulator's stored data.
+- `TestPlaces.here()`: a location for sun calculations that gives the same result at any time of day
+
+Keep test helpers inside `(:test)` classes, which are left out of release builds (a `(:test)` function is run as a test). Avoid long `&&` chains over elements of untyped arrays: the type checker can take minutes or run out of memory on them. Use typed accessors such as `RecordingDc.xOf()`.
+
+Note: mocking every Garmin API is not feasible. Sensor readings (steps, heart rate, calories...) come straight from Toybox and a test can't set them. Use tests when writing complex logic that can be easily isolated.
 
 ## Development Workflow
 
