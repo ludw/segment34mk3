@@ -83,6 +83,23 @@ For refactorings and optimizations keep in mind that:
 - Weekly elevation climb
 
 ## Change log
+3.2
+- Lower CPU usage
+- Pressure graph scale follows the readings, so that changes are easier to see
+- Temperature graph bars start just below the coldest reading
+- Resting heart rate shows your measured average instead of the value set in your profile
+- Temperatures, UV index and rain chance are rounded instead of cut off, and Fahrenheit is more accurate
+- Fixed wrong weather conditions with Open-Meteo and OpenWeatherMap (freezing rain showed as tornado)
+- Fixed Open-Meteo daily high/low using the wrong hours
+- Fixed civil dawn/dusk and golden hour south of the equator
+- Fixed overlap between seconds and the fields next to them
+- Fixed missing time on MIP screens with the outline only clock style
+- Fixed graph issues with hour labels, temperatures in Fahrenheit and readings below or near zero
+- Fixed side bars going past the limit line
+- Fixed steps below 1000 showing as 0K, and negative solar intensity
+- Fixed monthly run distance, negative timezone offsets and the second bottom field on Venu X1
+- Fixed some crashes, missing sleep labels and spelling mistakes
+
 3.1
 - Support for Enduro 4, Marq gen3 and Approach S72
 - Support for 240x240 devices Fenix 7s and Fenix 7s pro thanks to aliasadrashid
