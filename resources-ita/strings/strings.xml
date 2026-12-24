@@ -204,4 +204,340 @@
     <string id="settings_sleep_score" scope="settings">Punteggio sonno</string>
     <string id="settings_weather_format_1" scope="settings">Formato meteo 1 (t=temp w=vento g=raffiche h=umidità p=%precip r=quant_precip x=pross_pioggia u=UV m=UV max 8h l=max/min f=percepita c=condizioni s=condizioni brevi n=città(solo OWM) o=ora_oss)</string>
     <string id="settings_weather_format_2" scope="settings">Formato meteo 2 (t=temp w=vento g=raffiche h=umidità p=%precip r=quant_precip x=pross_pioggia u=UV m=UV max 8h l=max/min f=percepita c=condizioni s=condizioni brevi n=città(solo OWM) o=ora_oss)</string>
+    <string id="settings_color_theme" scope="settings">Tema colori</string>
+    <string id="settings_yellow_on_turquoise" scope="settings">Giallo su turchese</string>
+    <string id="settings_orange_on_teal" scope="settings">Arancione su verde acqua</string>
+    <string id="settings_hot_pink" scope="settings">Rosa acceso</string>
+    <string id="settings_blue" scope="settings">Blu</string>
+    <string id="settings_blueish_green" scope="settings">Verde bluastro</string>
+    <string id="settings_green" scope="settings">Verde</string>
+    <string id="settings_green_camo" scope="settings">Verde mimetico</string>
+    <string id="settings_green_and_orange" scope="settings">Verde e arancione</string>
+    <string id="settings_orange" scope="settings">Arancione</string>
+    <string id="settings_amber" scope="settings">Ambra</string>
+    <string id="settings_peachy_orange" scope="settings">Arancione pesca</string>
+    <string id="settings_red" scope="settings">Rosso</string>
+    <string id="settings_purple" scope="settings">Viola</string>
+    <string id="settings_white_on_turquoise" scope="settings">Bianco su turchese</string>
+    <string id="settings_white_on_red" scope="settings">Bianco su rosso</string>
+    <string id="settings_white_on_blue" scope="settings">Bianco su blu</string>
+    <string id="settings_white_on_orange" scope="settings">Bianco su arancione</string>
+    <string id="settings_white_on_black" scope="settings">Bianco su nero</string>
+    <string id="settings_black_on_white" scope="settings">Nero su bianco (sconsigliato per AMOLED)</string>
+    <string id="settings_red_on_white" scope="settings">Rosso su bianco (sconsigliato per AMOLED)</string>
+    <string id="settings_blue_on_white" scope="settings">Blu su bianco (sconsigliato per AMOLED)</string>
+    <string id="settings_green_on_white" scope="settings">Verde su bianco (sconsigliato per AMOLED)</string>
+    <string id="settings_orange_on_white" scope="settings">Arancione su bianco (sconsigliato per AMOLED)</string>
+    <string id="settings_purple_on_white" scope="settings">Viola su bianco (sconsigliato per AMOLED)</string>
+    <string id="settings_custom_colors" scope="settings">Colori personalizzati, vedi le FAQ</string>
+    <string id="settings_custom_colors2" scope="settings">Colori personalizzati 2, vedi le FAQ</string>
+    <string id="settings_night_color_theme" scope="settings">Tema colori notturno</string>
+    <string id="settings_no_change" scope="settings">Nessuna modifica</string>
+    <string id="settings_night_theme_activation" scope="settings">Attiva il tema notturno:</string>
+    <string id="settings_during_scheduled_sleep" scope="settings">Durante le ore di sonno programmate</string>
+    <string id="settings_two_hours_before" scope="settings">2 ore prima delle ore di sonno programmate</string>
+    <string id="settings_from_sunset_sunrise" scope="settings">Dal tramonto all'alba (richiede dati meteo)</string>
+    <string id="settings_custom_colors_read" scope="settings">Colori personalizzati, leggi le FAQ su ludw.github.io</string>
+    <string id="settings_custom_colors2_read" scope="settings">Colori personalizzati 2, leggi le FAQ su ludw.github.io</string>
+    <string id="settings_enter_13_values" scope="settings">Inserisci 13 valori separati da spazi, formato #FFFFFF o -</string>
+    <string id="settings_clock_outline_style" scope="settings">Stile del contorno dell'ora (solo AMOLED)</string>
+    <string id="settings_filled_numbers_no_outline" scope="settings">Cifre piene senza contorno, uguale in AOD</string>
+    <string id="settings_filled_numbers_no_outline_aod" scope="settings">Cifre piene senza contorno, solo contorno in AOD</string>
+    <string id="settings_filled_numbers_no_outline_filled" scope="settings">Cifre piene senza contorno, riempite col colore del contorno in AOD</string>
+    <string id="settings_filled_numbers_with_outline" scope="settings">Cifre piene con contorno, uguale in AOD</string>
+    <string id="settings_filled_numbers_with_outline_aod" scope="settings">Cifre piene con contorno, solo contorno in AOD</string>
+    <string id="settings_just_outline" scope="settings">Mostra solo il contorno</string>
+    <string id="settings_filled_numbers_plain" scope="settings">Cifre piene senza contorno, nessuna sfumatura in AOD (meglio per redshift)</string>
+    <string id="settings_clock_gradient_overlay" scope="settings">Sfumatura sull'ora</string>
+    <string id="settings_gradient_clock_and_aod" scope="settings">Sfumatura per ora e AOD (predefinito)</string>
+    <string id="settings_gradient_aod_only" scope="settings">Nessuna sfumatura per l'ora, sfumatura in AOD</string>
+    <string id="settings_gradient_clock_only" scope="settings">Sfumatura per l'ora, nessuna sfumatura in AOD</string>
+    <string id="settings_gradient_clock_scanlines_aod" scope="settings">Sfumatura per l'ora, linee di scansione in AOD</string>
+    <string id="settings_gradient_no_clock_scanlines_aod" scope="settings">Nessuna sfumatura per l'ora, linee di scansione in AOD</string>
+    <string id="settings_gradient_none" scope="settings">Nessuna sfumatura</string>
+    <string id="settings_clock_font" scope="settings">Carattere dell'ora</string>
+    <string id="settings_font_34_segments" scope="settings">34 segmenti, predefinito</string>
+    <string id="settings_font_17_segments" scope="settings">17 segmenti</string>
+    <string id="settings_font_17_segments_rounded" scope="settings">17 segmenti (arrotondati)</string>
+    <string id="settings_font_7_segments" scope="settings">7 segmenti</string>
+    <string id="settings_font_dots" scope="settings">Punti</string>
+    <string id="settings_font_size" scope="settings">Dimensione carattere</string>
+    <string id="settings_font_small" scope="settings">Piccolo (predefinito)</string>
+    <string id="settings_font_large" scope="settings">Grande (regola le altre impostazioni per renderlo meno affollato)</string>
+    <string id="settings_update_frequency" scope="settings">Frequenza di aggiornamento dei dati</string>
+    <string id="settings_every_minute" scope="settings">Ogni minuto</string>
+    <string id="settings_every_30_seconds" scope="settings">Ogni 30 secondi</string>
+    <string id="settings_every_5_seconds" scope="settings">Ogni 5 secondi</string>
+    <string id="settings_every_second" scope="settings">Ogni secondo</string>
+    <string id="settings_top_part_shows" scope="settings">La parte superiore mostra</string>
+    <string id="settings_two_small_data" scope="settings">Due piccoli campi dati e fase lunare</string>
+    <string id="settings_two_small_data_fields" scope="settings">Due piccoli campi dati</string>
+    <string id="settings_graph_mode" scope="settings">Un grafico (dati delle ultime 2 ore)</string>
+    <string id="settings_top_left_small" scope="settings">Piccolo campo dati in alto a sinistra:</string>
+    <string id="settings_hidden" scope="settings">Nascosto</string>
+    <string id="settings_active_min_week" scope="settings">Min attivi / settimana</string>
+    <string id="settings_active_hours_week" scope="settings">Ore attive / settimana</string>
+    <string id="settings_active_min_day" scope="settings">Min attivi / giorno</string>
+    <string id="settings_distance_day" scope="settings">Distanza / giorno</string>
+    <string id="settings_run_distance_week" scope="settings">Distanza corsa / settimana</string>
+    <string id="settings_run_distance_7_days" scope="settings">Distanza corsa ultimi 7 giorni (solo attività sul dispositivo)</string>
+    <string id="settings_run_distance_month" scope="settings">Distanza corsa questo mese (solo attività sul dispositivo)</string>
+    <string id="settings_run_distance_28_days" scope="settings">Distanza corsa ultimi 28 giorni (solo attività sul dispositivo)</string>
+    <string id="settings_bike_distance_week" scope="settings">Distanza in bici / settimana</string>
+    <string id="settings_bike_distance_7_days" scope="settings">Distanza in bici ultimi 7 giorni (solo attività sul dispositivo)</string>
+    <string id="settings_swim_distance_7_days" scope="settings">Distanza a nuoto ultimi 7 giorni (solo attività sul dispositivo)</string>
+    <string id="settings_total_distance_7_days" scope="settings">Distanza totale ultimi 7 giorni</string>
+    <string id="settings_floors_climbed_day" scope="settings">Piani saliti / giorno</string>
+    <string id="settings_meters_climbed_day" scope="settings">Metri saliti / giorno</string>
+    <string id="settings_time_to_recovery" scope="settings">Tempo di recupero (h)</string>
+    <string id="settings_vo2_max_running" scope="settings">VO2 max corsa</string>
+    <string id="settings_vo2_max_cycling" scope="settings">VO2 max ciclismo</string>
+    <string id="settings_respiration_rate" scope="settings">Frequenza respiratoria</string>
+    <string id="settings_heart_rate" scope="settings">Frequenza cardiaca</string>
+    <string id="settings_pulse_ox" scope="settings">Pulsossimetro</string>
+    <string id="settings_calories_kcal_day" scope="settings">Calorie (kcal) / giorno</string>
+    <string id="settings_active_calories_kcal_day" scope="settings">Calorie attive (kcal) / giorno</string>
+    <string id="settings_altitude_m" scope="settings">Altitudine (m)</string>
+    <string id="settings_altitude_ft" scope="settings">Altitudine (ft)</string>
+    <string id="settings_stress_score" scope="settings">Livello di stress</string>
+    <string id="settings_body_battery" scope="settings">Body Battery</string>
+    <string id="settings_sunrise_time" scope="settings">Ora dell'alba</string>
+    <string id="settings_sunset_time" scope="settings">Ora del tramonto</string>
+    <string id="settings_next_sun_event" scope="settings">Ora del prossimo evento solare (tramonto/alba)</string>
+    <string id="settings_next_dawn_dusk_event" scope="settings">Ora del prossimo crepuscolo (civile)</string>
+    <string id="settings_civil_dawn" scope="settings">Ora dell'alba civile</string>
+    <string id="settings_civil_dusk" scope="settings">Ora del crepuscolo civile</string>
+    <string id="settings_hrs_next_sun_event" scope="settings">Ore al prossimo evento solare (tramonto/alba)</string>
+    <string id="settings_resting_heart_rate" scope="settings">Frequenza cardiaca a riposo</string>
+    <string id="settings_alternative_timezone_1" scope="settings">Fuso orario alternativo 1</string>
+    <string id="settings_alternative_timezone_2" scope="settings">Fuso orario alternativo 2</string>
+    <string id="settings_barometric_pressure_raw" scope="settings">Pressione barometrica, grezza</string>
+    <string id="settings_barometric_pressure_sea" scope="settings">Pressione barometrica, livello del mare</string>
+    <string id="settings_weight_kg" scope="settings">Peso (kg)</string>
+    <string id="settings_weight_lbs" scope="settings">Peso (lbs)</string>
+    <string id="settings_week_number" scope="settings">Numero della settimana</string>
+    <string id="settings_battery_percentage" scope="settings">Percentuale batteria</string>
+    <string id="settings_battery_days_remaining" scope="settings">Giorni di batteria rimanenti</string>
+    <string id="settings_notification_count" scope="settings">Numero di notifiche</string>
+    <string id="settings_seconds" scope="settings">Secondi</string>
+    <string id="settings_solar_intensity" scope="settings">Intensità solare</string>
+    <string id="settings_sensor_temperature" scope="settings">Temperatura del sensore</string>
+    <string id="settings_alarms_count" scope="settings">Allarmi (numero)</string>
+    <string id="settings_weather_daily_high" scope="settings">Meteo: temperatura massima del giorno</string>
+    <string id="settings_weather_daily_low" scope="settings">Meteo: temperatura minima del giorno</string>
+    <string id="settings_weather_temperature" scope="settings">Meteo: temperatura</string>
+    <string id="settings_weather_feels_like" scope="settings">Meteo: temperatura percepita</string>
+    <string id="settings_weather_chance_precipitation" scope="settings">Meteo: probabilità di precipitazioni</string>
+    <string id="settings_weather_humidity" scope="settings">Meteo: umidità</string>
+    <string id="settings_weather_uv_index" scope="settings">Meteo: indice UV</string>
+    <string id="settings_weather_uv_index_max" scope="settings">Meteo: indice UV max (prossime 8h)</string>
+    <string id="settings_next_calendar_event" scope="settings">Ora del prossimo evento in calendario</string>
+    <string id="settings_next_calendar_event_time" scope="settings">Ora del prossimo evento in calendario</string>
+    <string id="settings_top_right_small" scope="settings">Piccolo campo dati in alto a destra:</string>
+    <string id="settings_graph_shows" scope="settings">Il grafico mostra (da attivare in La parte superiore mostra)</string>
+    <string id="settings_graph_size" scope="settings">Dimensione del grafico</string>
+    <string id="settings_graph_small" scope="settings">Piccolo (predefinito)</string>
+    <string id="settings_graph_large" scope="settings">Grande (le etichette potrebbero essere tagliate)</string>
+    <string id="settings_graph_style" scope="settings">Stile del grafico</string>
+    <string id="settings_graph_style_bars" scope="settings">Barre</string>
+    <string id="settings_graph_style_line" scope="settings">Linea</string>
+    <string id="settings_graph_style_dots" scope="settings">Linea + punti</string>
+    <string id="settings_graph_x_axis_labels" scope="settings">Mostra le etichette dell'asse X</string>
+    <string id="settings_graph_y_axis_labels" scope="settings">Mostra le etichette dell'asse Y</string>
+    <string id="settings_body_battery_history" scope="settings">Cronologia Body Battery</string>
+    <string id="settings_elevation_history" scope="settings">Cronologia altitudine</string>
+    <string id="settings_heart_rate_history" scope="settings">Cronologia frequenza cardiaca</string>
+    <string id="settings_oxygen_saturation_history" scope="settings">Cronologia saturazione di ossigeno</string>
+    <string id="settings_pressure_history" scope="settings">Cronologia pressione (6h)</string>
+    <string id="settings_stress_history" scope="settings">Cronologia stress</string>
+    <string id="settings_stress_rest_orange_blue" scope="settings">Stress/riposo (arancione/blu)</string>
+    <string id="settings_temperature_sensor_history" scope="settings">Cronologia del sensore di temperatura</string>
+    <string id="settings_daily_distance_7d" scope="settings">Distanza giornaliera (7 giorni)</string>
+    <string id="settings_daily_steps_7d" scope="settings">Passi giornalieri (7 giorni)</string>
+    <string id="settings_daily_active_minutes_7d" scope="settings">Minuti attivi giornalieri (7 giorni)</string>
+    <string id="settings_precipitation_next_8h" scope="settings">Probabilità di precipitazioni prossime 8h (meglio con OpenMeteo)</string>
+    <string id="settings_precipitation_amount_next_8h" scope="settings">Quantità di precipitazioni prossime 8h (meglio con OpenMeteo)</string>
+    <string id="settings_graph_prefix_body_battery_history" scope="settings">Grafico: cronologia Body Battery</string>
+    <string id="settings_graph_prefix_elevation_history" scope="settings">Grafico: cronologia altitudine</string>
+    <string id="settings_graph_prefix_heart_rate_history" scope="settings">Grafico: cronologia frequenza cardiaca</string>
+    <string id="settings_graph_prefix_oxygen_saturation_history" scope="settings">Grafico: cronologia saturazione di ossigeno</string>
+    <string id="settings_graph_prefix_pressure_history" scope="settings">Grafico: cronologia pressione (6h)</string>
+    <string id="settings_graph_prefix_stress_history" scope="settings">Grafico: cronologia stress</string>
+    <string id="settings_graph_prefix_stress_rest_orange_blue" scope="settings">Grafico: stress/riposo (arancione/blu)</string>
+    <string id="settings_graph_prefix_temperature_sensor_history" scope="settings">Grafico: cronologia del sensore di temperatura</string>
+    <string id="settings_graph_prefix_daily_distance_7d" scope="settings">Grafico: distanza giornaliera (7 giorni)</string>
+    <string id="settings_graph_prefix_daily_steps_7d" scope="settings">Grafico: passi giornalieri (7 giorni)</string>
+    <string id="settings_graph_prefix_daily_active_minutes_7d" scope="settings">Grafico: minuti attivi giornalieri (7 giorni)</string>
+    <string id="settings_graph_prefix_precipitation_next_8h" scope="settings">Grafico: probabilità di precipitazioni prossime 8h (meglio con OpenMeteo)</string>
+    <string id="settings_graph_prefix_precipitation_amount_next_8h" scope="settings">Grafico: quantità di precipitazioni prossime 8h (meglio con OpenMeteo)</string>
+    <string id="settings_small_font_variant" scope="settings">Variante del piccolo carattere a matrice di punti:</string>
+    <string id="settings_bottom_font_variant" scope="settings">Variante del carattere dei campi in basso:</string>
+    <string id="settings_dots" scope="settings">Punti</string>
+    <string id="settings_blended" scope="settings">Fuso</string>
+    <string id="settings_lines_highest_contrast" scope="settings">Linee (contrasto massimo)</string>
+    <string id="settings_line_1_above_clock" scope="settings">La riga 1 sopra l'ora mostra:</string>
+    <string id="settings_date" scope="settings">Data</string>
+    <string id="settings_weather_data_1" scope="settings">Dati meteo 1 (specifica il formato sotto)</string>
+    <string id="settings_weather_data_2" scope="settings">Dati meteo 2 (specifica il formato sotto)</string>
+    <string id="settings_steps_day" scope="settings">Passi / giorno (in migliaia se manca spazio)</string>
+    <string id="settings_wheelchair_pushes_day" scope="settings">Spinte in sedia a rotelle / giorno</string>
+    <string id="settings_calories_kcal_day_2" scope="settings">Calorie (kcal) / giorno</string>
+    <string id="settings_active_total_calories" scope="settings">Calorie attive/totali (kcal) / giorno</string>
+    <string id="settings_altitude_m_2" scope="settings">Altitudine (m)</string>
+    <string id="settings_altitude_ft_2" scope="settings">Altitudine (ft)</string>
+    <string id="settings_training_status" scope="settings">Stato di allenamento</string>
+    <string id="settings_military_date_time" scope="settings">Gruppo data-ora militare (UTC)</string>
+    <string id="settings_current_location_lat_long" scope="settings">Posizione attuale (lat long in gradi decimali)</string>
+    <string id="settings_current_location_military" scope="settings">Posizione attuale (reticolo militare MGRS)</string>
+    <string id="settings_current_location_accuracy" scope="settings">Precisione della posizione attuale</string>
+    <string id="settings_line_2_above_clock" scope="settings">La riga 2 sopra l'ora mostra:</string>
+    <string id="settings_weather_conditions_precipitation_chance" scope="settings">Condizioni meteo + probabilità di precipitazioni</string>
+    <string id="settings_line_below_clock" scope="settings">La riga sotto l'ora mostra:</string>
+    <string id="settings_bottom_field_layout" scope="settings">Disposizione dei campi in basso (cifre per campo)</string>
+    <string id="settings_auto_default_layout" scope="settings">Auto - disposizione predefinita in base allo schermo</string>
+    <string id="settings_bottom_value_1_left" scope="settings">Valore in basso 1 (sinistra):</string>
+    <string id="settings_bottom_value_2" scope="settings">Valore in basso 2:</string>
+    <string id="settings_bottom_value_3" scope="settings">Valore in basso 3:</string>
+    <string id="settings_bottom_value_4" scope="settings">Valore in basso 4 (se disponibile):</string>
+    <string id="settings_bottom_5_digit" scope="settings">Valore a 5 cifre o grafico in basso:</string>
+    <string id="settings_bottom_5_digit_value" scope="settings">Valore a 5 cifre o grafico in basso:</string>
+    <string id="settings_bottom_5_digit_value_2" scope="settings">Valore a 5 cifre o grafico in basso 2 (solo orologi quadrati):</string>
+    <string id="settings_bottom_graph_style" scope="settings">Stile del grafico in basso</string>
+    <string id="settings_distance_meter_day" scope="settings">Distanza (metri) / giorno</string>
+    <string id="settings_battery_display" scope="settings">Visualizzazione batteria:</string>
+    <string id="settings_remaining_days" scope="settings">Giorni rimanenti</string>
+    <string id="settings_percentage_remaining" scope="settings">Percentuale rimanente</string>
+    <string id="settings_bar" scope="settings">Barra</string>
+    <string id="settings_left_icon_indicates" scope="settings">L'icona sinistra indica:</string>
+    <string id="settings_alarm" scope="settings">Allarme</string>
+    <string id="settings_do_not_disturb" scope="settings">Non disturbare</string>
+    <string id="settings_bluetooth_on_off" scope="settings">Bluetooth (acceso/spento)</string>
+    <string id="settings_bluetooth_just_when_off" scope="settings">Bluetooth (solo se spento)</string>
+    <string id="settings_move_bar" scope="settings">Barra di movimento</string>
+    <string id="settings_notification_icon" scope="settings">Icona notifiche</string>
+    <string id="settings_notification_icon_with_count" scope="settings">Icona notifiche con conteggio</string>
+    <string id="settings_right_icon_indicates" scope="settings">L'icona destra indica:</string>
+    <string id="settings_always_on_below" scope="settings">Sempre attivo (sotto l'ora):</string>
+    <string id="settings_second_always_on" scope="settings">Secondo campo sempre attivo (a destra):</string>
+    <string id="settings_text_alignment_always" scope="settings">Allineamento della riga sempre attiva (sotto l'ora):</string>
+    <string id="settings_left" scope="settings">Sinistra</string>
+    <string id="settings_center" scope="settings">Centro</string>
+    <string id="settings_text_alignment_date" scope="settings">Allineamento della data:</string>
+    <string id="settings_text_alignment_bottom" scope="settings">Allineamento dei campi dati in basso:</string>
+    <string id="settings_right" scope="settings">Destra</string>
+    <string id="settings_left_center_5_digit" scope="settings">A sinistra, ma centra il campo a 5 cifre</string>
+    <string id="settings_press_top_third" scope="settings">Premi il terzo superiore per aprire:</string>
+    <string id="settings_nothing" scope="settings">Niente</string>
+    <string id="settings_toggle_night_color" scope="settings">Cambia tema notturno</string>
+    <string id="settings_battery" scope="settings">Batteria</string>
+    <string id="settings_steps" scope="settings">Passi</string>
+    <string id="settings_calories" scope="settings">Calorie</string>
+    <string id="settings_floors_climbed" scope="settings">Piani saliti</string>
+    <string id="settings_intensity_minutes" scope="settings">Minuti di intensità</string>
+    <string id="settings_date_2" scope="settings">Data</string>
+    <string id="settings_weather" scope="settings">Meteo</string>
+    <string id="settings_calendar" scope="settings">Calendario</string>
+    <string id="settings_sunrise" scope="settings">Alba</string>
+    <string id="settings_altitude" scope="settings">Altitudine</string>
+    <string id="settings_notifications" scope="settings">Notifiche</string>
+    <string id="settings_heart_rate_2" scope="settings">Frequenza cardiaca</string>
+    <string id="settings_weekly_run_distance" scope="settings">Distanza corsa settimanale</string>
+    <string id="settings_weekly_bike_distance" scope="settings">Distanza bici settimanale</string>
+    <string id="settings_recovery_time" scope="settings">Tempo di recupero</string>
+    <string id="settings_stress" scope="settings">Stress</string>
+    <string id="settings_body_battery_2" scope="settings">Body Battery</string>
+    <string id="settings_training_status_2" scope="settings">Stato di allenamento</string>
+    <string id="settings_race_predictor_5k" scope="settings">Previsione gara 5 km</string>
+    <string id="settings_pulse_ox_2" scope="settings">Pulsossimetro</string>
+    <string id="settings_solar_input" scope="settings">Apporto solare</string>
+    <string id="settings_press_middle_clock" scope="settings">Premi al centro (ora) per aprire:</string>
+    <string id="settings_press_bottom_left" scope="settings">Premi in basso a sinistra per aprire:</string>
+    <string id="settings_press_bottom_center" scope="settings">Premi in basso al centro per aprire:</string>
+    <string id="settings_press_bottom_right" scope="settings">Premi in basso a destra per aprire:</string>
+    <string id="settings_hemisphere_moon" scope="settings">Emisfero (per l'icona della luna)</string>
+    <string id="settings_northern" scope="settings">Nord</string>
+    <string id="settings_southern" scope="settings">Sud</string>
+    <string id="settings_time_format" scope="settings">Formato ora (12/24h)</string>
+    <string id="settings_auto_use_system" scope="settings">Auto - usa l'impostazione di sistema</string>
+    <string id="settings_24h" scope="settings">24h</string>
+    <string id="settings_12h" scope="settings">12h</string>
+    <string id="settings_date_format" scope="settings">Formato data</string>
+    <string id="settings_date_format_auto" scope="settings">Auto - GIORNO, GG MESE AAAA (anno omesso col carattere grande)</string>
+    <string id="settings_date_format_custom" scope="settings">Personalizzato - inserisci il formato sotto</string>
+    <string id="settings_date_custom_format" scope="settings">Formato personalizzato (o=giorno sett. d=giorno m=n. mese n=mese y=anno w=settimana)</string>
+    <string id="settings_alternative_timezone_1_label" scope="settings">Etichetta fuso alternativo 1</string>
+    <string id="settings_alternative_timezone_1_offset" scope="settings">Scostamento fuso alternativo 1</string>
+    <string id="settings_alternative_timezone_2_label" scope="settings">Etichetta fuso alternativo 2</string>
+    <string id="settings_alternative_timezone_2_offset" scope="settings">Scostamento fuso alternativo 2</string>
+    <string id="settings_alt_tz_time_format" scope="settings">Formato ora dei fusi alternativi</string>
+    <string id="settings_temperature_unit" scope="settings">Unità di temperatura</string>
+    <string id="settings_show_temp_unit" scope="settings">Mostra unità di temperatura</string>
+    <string id="settings_c" scope="settings">C</string>
+    <string id="settings_f" scope="settings">F</string>
+    <string id="settings_distance_unit" scope="settings">Unità di distanza</string>
+    <string id="settings_km" scope="settings">km</string>
+    <string id="settings_miles" scope="settings">miglia</string>
+    <string id="settings_wind_speed_unit" scope="settings">Unità di velocità del vento</string>
+    <string id="settings_ms" scope="settings">m/s</string>
+    <string id="settings_kmh" scope="settings">km/h</string>
+    <string id="settings_mph" scope="settings">mph</string>
+    <string id="settings_knots" scope="settings">nodi</string>
+    <string id="settings_beufort" scope="settings">beaufort</string>
+    <string id="settings_precip_amount_unit" scope="settings">Unità delle precipitazioni (r= nel formato meteo)</string>
+    <string id="settings_mmh" scope="settings">mm/h</string>
+    <string id="settings_inh" scope="settings">in/h</string>
+    <string id="settings_pressure_unit" scope="settings">Unità di pressione</string>
+    <string id="settings_hpa" scope="settings">hPa</string>
+    <string id="settings_mmhg" scope="settings">mmHg</string>
+    <string id="settings_inhg" scope="settings">inHg</string>
+    <string id="settings_week_number_offset" scope="settings">Scostamento numero settimana (0 = numero normale)</string>
+    <string id="settings_show_clock_background" scope="settings">Mostra lo sfondo dell'ora</string>
+    <string id="settings_show_data_fields_background" scope="settings">Mostra lo sfondo dei campi dati</string>
+    <string id="settings_notification_field_shows" scope="settings">Il numero a sinistra dei secondi mostra</string>
+    <string id="settings_seconds_shows" scope="settings">Il campo dei secondi mostra</string>
+    <string id="settings_daily_counter" scope="settings">Contatore (si azzera ogni giorno, imposta la pressione lunga per aumentare)</string>
+    <string id="settings_increase_counter" scope="settings">Aumenta contatore</string>
+    <string id="settings_decrease_counter" scope="settings">Diminuisci contatore</string>
+    <string id="settings_zeropad_hour_clock" scope="settings">Zero iniziale per le ore</string>
+    <string id="settings_separator_hours_minutes" scope="settings">Separatore tra ore e minuti, AM/PM</string>
+    <string id="settings_auto" scope="settings">Auto - AM/PM in formato 12h</string>
+    <string id="settings_colon" scope="settings">:</string>
+    <string id="settings_blank_space" scope="settings">Spazio vuoto</string>
+    <string id="settings_no_separator" scope="settings">Nessun separatore</string>
+    <string id="settings_ampm" scope="settings">Nessun separatore, mostra AM/PM dopo</string>
+    <string id="settings_narrow_colon" scope="settings">: (meno margine, senza sfondo)</string>
+    <string id="settings_show_seconds_active" scope="settings">Mostra i secondi in modalità attiva</string>
+    <string id="settings_show_seconds_inactive" scope="settings">Mostra i secondi in modalità inattiva (solo schermi MIP)</string>
+    <string id="settings_show_stress_body_battery" scope="settings">Mostra le barre di stress (arancione) e Body Battery (blu)</string>
+    <string id="settings_show_hide_labels" scope="settings">Mostra/nascondi etichette</string>
+    <string id="settings_show_all_labels" scope="settings">Mostra tutte le etichette</string>
+    <string id="settings_hide_all_labels" scope="settings">Nascondi tutte le etichette</string>
+    <string id="settings_hide_top_labels" scope="settings">Nascondi le etichette in alto</string>
+    <string id="settings_hide_bottom_labels" scope="settings">Nascondi le etichette in basso</string>
+    <string id="settings_left_bar_shows" scope="settings">La barra sinistra mostra</string>
+    <string id="settings_right_bar_shows" scope="settings">La barra destra mostra</string>
+    <string id="settings_side_bar_width" scope="settings">Larghezza barre laterali</string>
+    <string id="settings_narrow_default" scope="settings">Stretta (predefinita)</string>
+    <string id="settings_wide" scope="settings">Larga</string>
+    <string id="settings_limit_bar_height" scope="settings">Limita l'altezza delle barre</string>
+    <string id="settings_step_goal_progress" scope="settings">Progresso obiettivo passi</string>
+    <string id="settings_floor_climb_progress" scope="settings">Progresso piani saliti</string>
+    <string id="settings_act_min_progress" scope="settings">Obiettivo minuti attivi, progresso settimanale</string>
+    <string id="settings_text_alignment_bottom_labels" scope="settings">Allineamento delle etichette dei campi in basso:</string>
+    <string id="settings_temperature_uv_precipitation" scope="settings">Temperatura, indice UV, probabilità di precipitazioni</string>
+    <string id="settings_temperature_uv_wind" scope="settings">Temperatura, indice UV, vento</string>
+    <string id="settings_cgm_glucose_trend" scope="settings">Glicemia CGM + tendenza</string>
+    <string id="settings_cgm_age" scope="settings">Età dato CGM (minuti)</string>
+    <string id="settings_weather_provider" scope="settings">Fornitore meteo</string>
+    <string id="settings_garmin" scope="settings">Garmin</string>
+    <string id="settings_openweathermap" scope="settings">OpenWeatherMap (configurazione: FAQ 5.0.0 su ludw.github.io/faq)</string>
+    <string id="settings_open_meteo" scope="settings">Open-Meteo (gratuito, senza chiave API)</string>
+    <string id="settings_owm_api_key" scope="settings">Chiave API OWM</string>
+    <string id="settings_owm_location_override" scope="settings">Posizione forzata (lat,lon es. 51.5,-0.1 — lascia vuoto per la posizione Garmin)</string>
+    <string id="settings_owm_refresh_interval" scope="settings">Intervallo di aggiornamento meteo</string>
+    <string id="settings_uv_index_clear_sky" scope="settings">Indice UV: cielo sereno (solo Open-Meteo)</string>
+    <string id="settings_every_15_min" scope="settings">Ogni 15 min</string>
+    <string id="settings_every_30_min" scope="settings">Ogni 30 min</string>
+    <string id="settings_every_hour" scope="settings">Ogni ora</string>
+    <string id="settings_every_2_hours" scope="settings">Ogni 2 ore</string>
 </strings>

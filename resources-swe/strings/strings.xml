@@ -204,4 +204,340 @@
     <string id="settings_sleep_score" scope="settings">Sömnpoäng</string>
     <string id="settings_weather_format_1" scope="settings">Väderdata 1 format (t=temp w=vind g=byvind h=fuktighet p=nederb% r=nederb_mängd x=nästa_regn u=UV m=max UV 8h l=hög/låg f=känns c=väderlek s=kort väderlek n=stad(endast OWM) o=obs_tid)</string>
     <string id="settings_weather_format_2" scope="settings">Väderdata 2 format (t=temp w=vind g=byvind h=fuktighet p=nederb% r=nederb_mängd x=nästa_regn u=UV m=max UV 8h l=hög/låg f=känns c=väderlek s=kort väderlek n=stad(endast OWM) o=obs_tid)</string>
+    <string id="settings_color_theme" scope="settings">Färgtema</string>
+    <string id="settings_yellow_on_turquoise" scope="settings">Gult på turkos</string>
+    <string id="settings_orange_on_teal" scope="settings">Orange på blågrönt</string>
+    <string id="settings_hot_pink" scope="settings">Cerise</string>
+    <string id="settings_blue" scope="settings">Blå</string>
+    <string id="settings_blueish_green" scope="settings">Blågrön</string>
+    <string id="settings_green" scope="settings">Grön</string>
+    <string id="settings_green_camo" scope="settings">Grönt kamouflage</string>
+    <string id="settings_green_and_orange" scope="settings">Grön och orange</string>
+    <string id="settings_orange" scope="settings">Orange</string>
+    <string id="settings_amber" scope="settings">Bärnsten</string>
+    <string id="settings_peachy_orange" scope="settings">Persikoorange</string>
+    <string id="settings_red" scope="settings">Röd</string>
+    <string id="settings_purple" scope="settings">Lila</string>
+    <string id="settings_white_on_turquoise" scope="settings">Vitt på turkos</string>
+    <string id="settings_white_on_red" scope="settings">Vitt på rött</string>
+    <string id="settings_white_on_blue" scope="settings">Vitt på blått</string>
+    <string id="settings_white_on_orange" scope="settings">Vitt på orange</string>
+    <string id="settings_white_on_black" scope="settings">Vitt på svart</string>
+    <string id="settings_black_on_white" scope="settings">Svart på vitt (rekommenderas inte för AMOLED)</string>
+    <string id="settings_red_on_white" scope="settings">Rött på vitt (rekommenderas inte för AMOLED)</string>
+    <string id="settings_blue_on_white" scope="settings">Blått på vitt (rekommenderas inte för AMOLED)</string>
+    <string id="settings_green_on_white" scope="settings">Grönt på vitt (rekommenderas inte för AMOLED)</string>
+    <string id="settings_orange_on_white" scope="settings">Orange på vitt (rekommenderas inte för AMOLED)</string>
+    <string id="settings_purple_on_white" scope="settings">Lila på vitt (rekommenderas inte för AMOLED)</string>
+    <string id="settings_custom_colors" scope="settings">Egna färger, se FAQ för mer information</string>
+    <string id="settings_custom_colors2" scope="settings">Egna färger 2, se FAQ för mer information</string>
+    <string id="settings_night_color_theme" scope="settings">Färgtema för natten</string>
+    <string id="settings_no_change" scope="settings">Ingen ändring</string>
+    <string id="settings_night_theme_activation" scope="settings">Aktivera nattens färgtema:</string>
+    <string id="settings_during_scheduled_sleep" scope="settings">Under schemalagd sömntid</string>
+    <string id="settings_two_hours_before" scope="settings">2 timmar före schemalagd sömntid</string>
+    <string id="settings_from_sunset_sunrise" scope="settings">Från solnedgång till soluppgång (kräver väderdata)</string>
+    <string id="settings_custom_colors_read" scope="settings">Egna färger, läs FAQ på ludw.github.io</string>
+    <string id="settings_custom_colors2_read" scope="settings">Egna färger 2, läs FAQ på ludw.github.io</string>
+    <string id="settings_enter_13_values" scope="settings">Ange 13 värden separerade med mellanslag, formatet #FFFFFF eller -</string>
+    <string id="settings_clock_outline_style" scope="settings">Klockans konturstil (endast AMOLED)</string>
+    <string id="settings_filled_numbers_no_outline" scope="settings">Fyllda siffror utan kontur, samma i AOD</string>
+    <string id="settings_filled_numbers_no_outline_aod" scope="settings">Fyllda siffror utan kontur, endast kontur i AOD</string>
+    <string id="settings_filled_numbers_no_outline_filled" scope="settings">Fyllda siffror utan kontur, fyllda med konturfärgen i AOD</string>
+    <string id="settings_filled_numbers_with_outline" scope="settings">Fyllda siffror med kontur, samma i AOD</string>
+    <string id="settings_filled_numbers_with_outline_aod" scope="settings">Fyllda siffror med kontur, endast kontur i AOD</string>
+    <string id="settings_just_outline" scope="settings">Visa endast konturen</string>
+    <string id="settings_filled_numbers_plain" scope="settings">Fyllda siffror utan kontur, ingen toning i AOD (bättre för rödskift)</string>
+    <string id="settings_clock_gradient_overlay" scope="settings">Toning över klockan</string>
+    <string id="settings_gradient_clock_and_aod" scope="settings">Toning för både klocka och AOD (standard)</string>
+    <string id="settings_gradient_aod_only" scope="settings">Ingen toning för klockan, toning i AOD</string>
+    <string id="settings_gradient_clock_only" scope="settings">Toning för klockan, ingen toning i AOD</string>
+    <string id="settings_gradient_clock_scanlines_aod" scope="settings">Toning för klockan, skanningslinjer i AOD</string>
+    <string id="settings_gradient_no_clock_scanlines_aod" scope="settings">Ingen toning för klockan, skanningslinjer i AOD</string>
+    <string id="settings_gradient_none" scope="settings">Ingen toning</string>
+    <string id="settings_clock_font" scope="settings">Klockans typsnitt</string>
+    <string id="settings_font_34_segments" scope="settings">34 segment, standard</string>
+    <string id="settings_font_17_segments" scope="settings">17 segment</string>
+    <string id="settings_font_17_segments_rounded" scope="settings">17 segment (rundade)</string>
+    <string id="settings_font_7_segments" scope="settings">7 segment</string>
+    <string id="settings_font_dots" scope="settings">Punkter</string>
+    <string id="settings_font_size" scope="settings">Textstorlek</string>
+    <string id="settings_font_small" scope="settings">Liten (standard)</string>
+    <string id="settings_font_large" scope="settings">Stor (justera andra inställningar så det blir mindre trångt)</string>
+    <string id="settings_update_frequency" scope="settings">Uppdateringsintervall för data</string>
+    <string id="settings_every_minute" scope="settings">Varje minut</string>
+    <string id="settings_every_30_seconds" scope="settings">Var 30:e sekund</string>
+    <string id="settings_every_5_seconds" scope="settings">Var 5:e sekund</string>
+    <string id="settings_every_second" scope="settings">Varje sekund</string>
+    <string id="settings_top_part_shows" scope="settings">Övre delen visar</string>
+    <string id="settings_two_small_data" scope="settings">Två små datafält och månfas</string>
+    <string id="settings_two_small_data_fields" scope="settings">Två små datafält</string>
+    <string id="settings_graph_mode" scope="settings">En datagraf (data för de senaste 2 timmarna)</string>
+    <string id="settings_top_left_small" scope="settings">Litet datafält uppe till vänster:</string>
+    <string id="settings_hidden" scope="settings">Dolt</string>
+    <string id="settings_active_min_week" scope="settings">Aktiva min / vecka</string>
+    <string id="settings_active_hours_week" scope="settings">Aktiva timmar / vecka</string>
+    <string id="settings_active_min_day" scope="settings">Aktiva min / dag</string>
+    <string id="settings_distance_day" scope="settings">Distans / dag</string>
+    <string id="settings_run_distance_week" scope="settings">Löpdistans / vecka</string>
+    <string id="settings_run_distance_7_days" scope="settings">Löpdistans senaste 7 dagarna (endast aktiviteter på klockan)</string>
+    <string id="settings_run_distance_month" scope="settings">Löpdistans denna månad (endast aktiviteter på klockan)</string>
+    <string id="settings_run_distance_28_days" scope="settings">Löpdistans senaste 28 dagarna (endast aktiviteter på klockan)</string>
+    <string id="settings_bike_distance_week" scope="settings">Cykeldistans / vecka</string>
+    <string id="settings_bike_distance_7_days" scope="settings">Cykeldistans senaste 7 dagarna (endast aktiviteter på klockan)</string>
+    <string id="settings_swim_distance_7_days" scope="settings">Simdistans senaste 7 dagarna (endast aktiviteter på klockan)</string>
+    <string id="settings_total_distance_7_days" scope="settings">Total distans senaste 7 dagarna</string>
+    <string id="settings_floors_climbed_day" scope="settings">Våningar uppför / dag</string>
+    <string id="settings_meters_climbed_day" scope="settings">Höjdmeter uppför / dag</string>
+    <string id="settings_time_to_recovery" scope="settings">Återhämtningstid (h)</string>
+    <string id="settings_vo2_max_running" scope="settings">VO2 max löpning</string>
+    <string id="settings_vo2_max_cycling" scope="settings">VO2 max cykling</string>
+    <string id="settings_respiration_rate" scope="settings">Andningsfrekvens</string>
+    <string id="settings_heart_rate" scope="settings">Puls</string>
+    <string id="settings_pulse_ox" scope="settings">Pulsoximeter</string>
+    <string id="settings_calories_kcal_day" scope="settings">Kalorier (kcal) / dag</string>
+    <string id="settings_active_calories_kcal_day" scope="settings">Aktiva kalorier (kcal) / dag</string>
+    <string id="settings_altitude_m" scope="settings">Höjd (m)</string>
+    <string id="settings_altitude_ft" scope="settings">Höjd (ft)</string>
+    <string id="settings_stress_score" scope="settings">Stressvärde</string>
+    <string id="settings_body_battery" scope="settings">Body Battery</string>
+    <string id="settings_sunrise_time" scope="settings">Tid för soluppgång</string>
+    <string id="settings_sunset_time" scope="settings">Tid för solnedgång</string>
+    <string id="settings_next_sun_event" scope="settings">Tid för nästa solhändelse (solnedgång/soluppgång)</string>
+    <string id="settings_next_dawn_dusk_event" scope="settings">Tid för nästa gryning/skymning (borgerlig)</string>
+    <string id="settings_civil_dawn" scope="settings">Tid för borgerlig gryning</string>
+    <string id="settings_civil_dusk" scope="settings">Tid för borgerlig skymning</string>
+    <string id="settings_hrs_next_sun_event" scope="settings">Timmar till nästa solhändelse (solnedgång/soluppgång)</string>
+    <string id="settings_resting_heart_rate" scope="settings">Vilopuls</string>
+    <string id="settings_alternative_timezone_1" scope="settings">Alternativ tidszon 1</string>
+    <string id="settings_alternative_timezone_2" scope="settings">Alternativ tidszon 2</string>
+    <string id="settings_barometric_pressure_raw" scope="settings">Lufttryck, rådata</string>
+    <string id="settings_barometric_pressure_sea" scope="settings">Lufttryck, havsnivå</string>
+    <string id="settings_weight_kg" scope="settings">Vikt (kg)</string>
+    <string id="settings_weight_lbs" scope="settings">Vikt (lbs)</string>
+    <string id="settings_week_number" scope="settings">Veckonummer</string>
+    <string id="settings_battery_percentage" scope="settings">Batteriprocent</string>
+    <string id="settings_battery_days_remaining" scope="settings">Återstående batteridagar</string>
+    <string id="settings_notification_count" scope="settings">Antal aviseringar</string>
+    <string id="settings_seconds" scope="settings">Sekunder</string>
+    <string id="settings_solar_intensity" scope="settings">Solintensitet</string>
+    <string id="settings_sensor_temperature" scope="settings">Sensortemperatur</string>
+    <string id="settings_alarms_count" scope="settings">Alarm (antal)</string>
+    <string id="settings_weather_daily_high" scope="settings">Väder: Dagens högsta temperatur</string>
+    <string id="settings_weather_daily_low" scope="settings">Väder: Dagens lägsta temperatur</string>
+    <string id="settings_weather_temperature" scope="settings">Väder: Temperatur</string>
+    <string id="settings_weather_feels_like" scope="settings">Väder: Upplevd temperatur</string>
+    <string id="settings_weather_chance_precipitation" scope="settings">Väder: Risk för nederbörd</string>
+    <string id="settings_weather_humidity" scope="settings">Väder: Luftfuktighet</string>
+    <string id="settings_weather_uv_index" scope="settings">Väder: UV-index</string>
+    <string id="settings_weather_uv_index_max" scope="settings">Väder: Max UV-index (närmaste 8h)</string>
+    <string id="settings_next_calendar_event" scope="settings">Tid för nästa kalenderhändelse</string>
+    <string id="settings_next_calendar_event_time" scope="settings">Tid för nästa kalenderhändelse</string>
+    <string id="settings_top_right_small" scope="settings">Litet datafält uppe till höger:</string>
+    <string id="settings_graph_shows" scope="settings">Grafen visar (måste aktiveras i Övre delen visar)</string>
+    <string id="settings_graph_size" scope="settings">Grafens storlek</string>
+    <string id="settings_graph_small" scope="settings">Liten (standard)</string>
+    <string id="settings_graph_large" scope="settings">Stor (etiketter kan klippas av)</string>
+    <string id="settings_graph_style" scope="settings">Grafstil</string>
+    <string id="settings_graph_style_bars" scope="settings">Staplar</string>
+    <string id="settings_graph_style_line" scope="settings">Linje</string>
+    <string id="settings_graph_style_dots" scope="settings">Linje + punkter</string>
+    <string id="settings_graph_x_axis_labels" scope="settings">Visa etiketter på X-axeln</string>
+    <string id="settings_graph_y_axis_labels" scope="settings">Visa etiketter på Y-axeln</string>
+    <string id="settings_body_battery_history" scope="settings">Body Battery-historik</string>
+    <string id="settings_elevation_history" scope="settings">Höjdhistorik</string>
+    <string id="settings_heart_rate_history" scope="settings">Pulshistorik</string>
+    <string id="settings_oxygen_saturation_history" scope="settings">Syremättnadshistorik</string>
+    <string id="settings_pressure_history" scope="settings">Lufttryckshistorik (6h)</string>
+    <string id="settings_stress_history" scope="settings">Stresshistorik</string>
+    <string id="settings_stress_rest_orange_blue" scope="settings">Stress/vila (orange/blå)</string>
+    <string id="settings_temperature_sensor_history" scope="settings">Temperatursensorns historik</string>
+    <string id="settings_daily_distance_7d" scope="settings">Daglig distans (7 dagar)</string>
+    <string id="settings_daily_steps_7d" scope="settings">Dagliga steg (7 dagar)</string>
+    <string id="settings_daily_active_minutes_7d" scope="settings">Dagliga aktiva minuter (7 dagar)</string>
+    <string id="settings_precipitation_next_8h" scope="settings">Nederbördsrisk närmaste 8h (bäst med OpenMeteo)</string>
+    <string id="settings_precipitation_amount_next_8h" scope="settings">Nederbördsmängd närmaste 8h (bäst med OpenMeteo)</string>
+    <string id="settings_graph_prefix_body_battery_history" scope="settings">Graf: Body Battery-historik</string>
+    <string id="settings_graph_prefix_elevation_history" scope="settings">Graf: Höjdhistorik</string>
+    <string id="settings_graph_prefix_heart_rate_history" scope="settings">Graf: Pulshistorik</string>
+    <string id="settings_graph_prefix_oxygen_saturation_history" scope="settings">Graf: Syremättnadshistorik</string>
+    <string id="settings_graph_prefix_pressure_history" scope="settings">Graf: Lufttryckshistorik (6h)</string>
+    <string id="settings_graph_prefix_stress_history" scope="settings">Graf: Stresshistorik</string>
+    <string id="settings_graph_prefix_stress_rest_orange_blue" scope="settings">Graf: Stress/vila (orange/blå)</string>
+    <string id="settings_graph_prefix_temperature_sensor_history" scope="settings">Graf: Temperatursensorns historik</string>
+    <string id="settings_graph_prefix_daily_distance_7d" scope="settings">Graf: Daglig distans (7 dagar)</string>
+    <string id="settings_graph_prefix_daily_steps_7d" scope="settings">Graf: Dagliga steg (7 dagar)</string>
+    <string id="settings_graph_prefix_daily_active_minutes_7d" scope="settings">Graf: Dagliga aktiva minuter (7 dagar)</string>
+    <string id="settings_graph_prefix_precipitation_next_8h" scope="settings">Graf: Nederbördsrisk närmaste 8h (bäst med OpenMeteo)</string>
+    <string id="settings_graph_prefix_precipitation_amount_next_8h" scope="settings">Graf: Nederbördsmängd närmaste 8h (bäst med OpenMeteo)</string>
+    <string id="settings_small_font_variant" scope="settings">Variant för litet punktmatristypsnitt:</string>
+    <string id="settings_bottom_font_variant" scope="settings">Typsnittsvariant för nedre fälten:</string>
+    <string id="settings_dots" scope="settings">Punkter</string>
+    <string id="settings_blended" scope="settings">Sammanflytande</string>
+    <string id="settings_lines_highest_contrast" scope="settings">Linjer (högsta kontrast)</string>
+    <string id="settings_line_1_above_clock" scope="settings">Rad 1 ovanför klockan visar:</string>
+    <string id="settings_date" scope="settings">Datum</string>
+    <string id="settings_weather_data_1" scope="settings">Väderdata 1 (ange format nedan)</string>
+    <string id="settings_weather_data_2" scope="settings">Väderdata 2 (ange format nedan)</string>
+    <string id="settings_steps_day" scope="settings">Steg / dag (tusental om det inte får plats)</string>
+    <string id="settings_wheelchair_pushes_day" scope="settings">Rullstolstag / dag</string>
+    <string id="settings_calories_kcal_day_2" scope="settings">Kalorier (kcal) / dag</string>
+    <string id="settings_active_total_calories" scope="settings">Aktiva/totala kalorier (kcal) / dag</string>
+    <string id="settings_altitude_m_2" scope="settings">Höjd (m)</string>
+    <string id="settings_altitude_ft_2" scope="settings">Höjd (ft)</string>
+    <string id="settings_training_status" scope="settings">Träningsstatus</string>
+    <string id="settings_military_date_time" scope="settings">Militär datum-tidsgrupp (UTC)</string>
+    <string id="settings_current_location_lat_long" scope="settings">Aktuell position (lat long i decimalgrader)</string>
+    <string id="settings_current_location_military" scope="settings">Aktuell position (militärt rutnätssystem, MGRS)</string>
+    <string id="settings_current_location_accuracy" scope="settings">Aktuell positionsnoggrannhet</string>
+    <string id="settings_line_2_above_clock" scope="settings">Rad 2 ovanför klockan visar:</string>
+    <string id="settings_weather_conditions_precipitation_chance" scope="settings">Väderförhållanden + nederbördsrisk</string>
+    <string id="settings_line_below_clock" scope="settings">Raden under klockan visar:</string>
+    <string id="settings_bottom_field_layout" scope="settings">Layout för nedre fälten (antal siffror per fält)</string>
+    <string id="settings_auto_default_layout" scope="settings">Auto - standardlayout efter skärmstorlek</string>
+    <string id="settings_bottom_value_1_left" scope="settings">Nedre värde 1 (vänster):</string>
+    <string id="settings_bottom_value_2" scope="settings">Nedre värde 2:</string>
+    <string id="settings_bottom_value_3" scope="settings">Nedre värde 3:</string>
+    <string id="settings_bottom_value_4" scope="settings">Nedre värde 4 (om tillgängligt):</string>
+    <string id="settings_bottom_5_digit" scope="settings">Nedre 5-siffrigt värde eller graf:</string>
+    <string id="settings_bottom_5_digit_value" scope="settings">Nedre 5-siffrigt värde eller graf:</string>
+    <string id="settings_bottom_5_digit_value_2" scope="settings">Nedre 5-siffrigt värde eller graf 2 (endast fyrkantiga klockor):</string>
+    <string id="settings_bottom_graph_style" scope="settings">Stil för nedre grafen</string>
+    <string id="settings_distance_meter_day" scope="settings">Distans (meter) / dag</string>
+    <string id="settings_battery_display" scope="settings">Batterivisning:</string>
+    <string id="settings_remaining_days" scope="settings">Återstående dagar</string>
+    <string id="settings_percentage_remaining" scope="settings">Återstående procent</string>
+    <string id="settings_bar" scope="settings">Stapel</string>
+    <string id="settings_left_icon_indicates" scope="settings">Vänster ikon visar:</string>
+    <string id="settings_alarm" scope="settings">Alarm</string>
+    <string id="settings_do_not_disturb" scope="settings">Stör ej</string>
+    <string id="settings_bluetooth_on_off" scope="settings">Bluetooth (på/av)</string>
+    <string id="settings_bluetooth_just_when_off" scope="settings">Bluetooth (endast när av)</string>
+    <string id="settings_move_bar" scope="settings">Rörelsefält</string>
+    <string id="settings_notification_icon" scope="settings">Aviseringsikon</string>
+    <string id="settings_notification_icon_with_count" scope="settings">Aviseringsikon med antal</string>
+    <string id="settings_right_icon_indicates" scope="settings">Höger ikon visar:</string>
+    <string id="settings_always_on_below" scope="settings">Alltid på (under klockan):</string>
+    <string id="settings_second_always_on" scope="settings">Andra alltid på-fältet (till höger):</string>
+    <string id="settings_text_alignment_always" scope="settings">Textjustering för alltid på-raden (under klockan):</string>
+    <string id="settings_left" scope="settings">Vänster</string>
+    <string id="settings_center" scope="settings">Centrerad</string>
+    <string id="settings_text_alignment_date" scope="settings">Textjustering för datum:</string>
+    <string id="settings_text_alignment_bottom" scope="settings">Textjustering för nedre datafält:</string>
+    <string id="settings_right" scope="settings">Höger</string>
+    <string id="settings_left_center_5_digit" scope="settings">Vänster, men centrera det 5-siffriga fältet</string>
+    <string id="settings_press_top_third" scope="settings">Tryck på övre tredjedelen för att öppna:</string>
+    <string id="settings_nothing" scope="settings">Ingenting</string>
+    <string id="settings_toggle_night_color" scope="settings">Växla nattens färgtema</string>
+    <string id="settings_battery" scope="settings">Batteri</string>
+    <string id="settings_steps" scope="settings">Steg</string>
+    <string id="settings_calories" scope="settings">Kalorier</string>
+    <string id="settings_floors_climbed" scope="settings">Våningar uppför</string>
+    <string id="settings_intensity_minutes" scope="settings">Intensitetsminuter</string>
+    <string id="settings_date_2" scope="settings">Datum</string>
+    <string id="settings_weather" scope="settings">Väder</string>
+    <string id="settings_calendar" scope="settings">Kalender</string>
+    <string id="settings_sunrise" scope="settings">Soluppgång</string>
+    <string id="settings_altitude" scope="settings">Höjd</string>
+    <string id="settings_notifications" scope="settings">Aviseringar</string>
+    <string id="settings_heart_rate_2" scope="settings">Puls</string>
+    <string id="settings_weekly_run_distance" scope="settings">Veckans löpdistans</string>
+    <string id="settings_weekly_bike_distance" scope="settings">Veckans cykeldistans</string>
+    <string id="settings_recovery_time" scope="settings">Återhämtningstid</string>
+    <string id="settings_stress" scope="settings">Stress</string>
+    <string id="settings_body_battery_2" scope="settings">Body Battery</string>
+    <string id="settings_training_status_2" scope="settings">Träningsstatus</string>
+    <string id="settings_race_predictor_5k" scope="settings">Tidsprognos 5 km</string>
+    <string id="settings_pulse_ox_2" scope="settings">Pulsoximeter</string>
+    <string id="settings_solar_input" scope="settings">Solinstrålning</string>
+    <string id="settings_press_middle_clock" scope="settings">Tryck i mitten (klockan) för att öppna:</string>
+    <string id="settings_press_bottom_left" scope="settings">Tryck nere till vänster för att öppna:</string>
+    <string id="settings_press_bottom_center" scope="settings">Tryck nere i mitten för att öppna:</string>
+    <string id="settings_press_bottom_right" scope="settings">Tryck nere till höger för att öppna:</string>
+    <string id="settings_hemisphere_moon" scope="settings">Halvklot (för månikonen)</string>
+    <string id="settings_northern" scope="settings">Norra</string>
+    <string id="settings_southern" scope="settings">Södra</string>
+    <string id="settings_time_format" scope="settings">Tidsformat (12/24h)</string>
+    <string id="settings_auto_use_system" scope="settings">Auto - använd systeminställningen</string>
+    <string id="settings_24h" scope="settings">24h</string>
+    <string id="settings_12h" scope="settings">12h</string>
+    <string id="settings_date_format" scope="settings">Datumformat</string>
+    <string id="settings_date_format_auto" scope="settings">Auto - VECKODAG, DD MÅNAD ÅÅÅÅ (år utelämnas med stor text)</string>
+    <string id="settings_date_format_custom" scope="settings">Eget - ange format nedan</string>
+    <string id="settings_date_custom_format" scope="settings">Eget format (o=veckodag d=dag m=månadsnr n=månad y=år w=vecka)</string>
+    <string id="settings_alternative_timezone_1_label" scope="settings">Etikett för alternativ tidszon 1</string>
+    <string id="settings_alternative_timezone_1_offset" scope="settings">Förskjutning för alternativ tidszon 1</string>
+    <string id="settings_alternative_timezone_2_label" scope="settings">Etikett för alternativ tidszon 2</string>
+    <string id="settings_alternative_timezone_2_offset" scope="settings">Förskjutning för alternativ tidszon 2</string>
+    <string id="settings_alt_tz_time_format" scope="settings">Tidsformat för alternativ tidszon</string>
+    <string id="settings_temperature_unit" scope="settings">Temperaturenhet</string>
+    <string id="settings_show_temp_unit" scope="settings">Visa temperaturenhet</string>
+    <string id="settings_c" scope="settings">C</string>
+    <string id="settings_f" scope="settings">F</string>
+    <string id="settings_distance_unit" scope="settings">Distansenhet</string>
+    <string id="settings_km" scope="settings">km</string>
+    <string id="settings_miles" scope="settings">miles</string>
+    <string id="settings_wind_speed_unit" scope="settings">Enhet för vindhastighet</string>
+    <string id="settings_ms" scope="settings">m/s</string>
+    <string id="settings_kmh" scope="settings">km/h</string>
+    <string id="settings_mph" scope="settings">mph</string>
+    <string id="settings_knots" scope="settings">knop</string>
+    <string id="settings_beufort" scope="settings">beaufort</string>
+    <string id="settings_precip_amount_unit" scope="settings">Enhet för nederbördsmängd (r= i väderformatet)</string>
+    <string id="settings_mmh" scope="settings">mm/h</string>
+    <string id="settings_inh" scope="settings">in/h</string>
+    <string id="settings_pressure_unit" scope="settings">Lufttrycksenhet</string>
+    <string id="settings_hpa" scope="settings">hPa</string>
+    <string id="settings_mmhg" scope="settings">mmHg</string>
+    <string id="settings_inhg" scope="settings">inHg</string>
+    <string id="settings_week_number_offset" scope="settings">Förskjutning av veckonummer (0 = vanligt veckonummer)</string>
+    <string id="settings_show_clock_background" scope="settings">Visa klockans bakgrund</string>
+    <string id="settings_show_data_fields_background" scope="settings">Visa datafältens bakgrund</string>
+    <string id="settings_notification_field_shows" scope="settings">Siffran till vänster om sekunderna visar</string>
+    <string id="settings_seconds_shows" scope="settings">Sekundfältet visar</string>
+    <string id="settings_daily_counter" scope="settings">Räknare (nollställs dagligen, ställ in långtryck för att öka)</string>
+    <string id="settings_increase_counter" scope="settings">Öka räknaren</string>
+    <string id="settings_decrease_counter" scope="settings">Minska räknaren</string>
+    <string id="settings_zeropad_hour_clock" scope="settings">Inledande nolla för timmen</string>
+    <string id="settings_separator_hours_minutes" scope="settings">Avgränsare mellan timmar och minuter, AM/PM</string>
+    <string id="settings_auto" scope="settings">Auto - AM/PM vid 12-timmarstid</string>
+    <string id="settings_colon" scope="settings">:</string>
+    <string id="settings_blank_space" scope="settings">Blanksteg</string>
+    <string id="settings_no_separator" scope="settings">Ingen avgränsare</string>
+    <string id="settings_ampm" scope="settings">Ingen avgränsare, visa AM/PM efter istället</string>
+    <string id="settings_narrow_colon" scope="settings">: (mindre marginal, ingen bg)</string>
+    <string id="settings_show_seconds_active" scope="settings">Visa sekunder i aktivt läge</string>
+    <string id="settings_show_seconds_inactive" scope="settings">Visa sekunder i inaktivt läge (endast MIP-skärmar)</string>
+    <string id="settings_show_stress_body_battery" scope="settings">Visa staplar för stress (orange) och Body Battery (blå)</string>
+    <string id="settings_show_hide_labels" scope="settings">Visa/dölj etiketter</string>
+    <string id="settings_show_all_labels" scope="settings">Visa alla etiketter</string>
+    <string id="settings_hide_all_labels" scope="settings">Dölj alla etiketter</string>
+    <string id="settings_hide_top_labels" scope="settings">Dölj övre etiketter</string>
+    <string id="settings_hide_bottom_labels" scope="settings">Dölj nedre etiketter</string>
+    <string id="settings_left_bar_shows" scope="settings">Vänster stapel visar</string>
+    <string id="settings_right_bar_shows" scope="settings">Höger stapel visar</string>
+    <string id="settings_side_bar_width" scope="settings">Sidostaplarnas bredd</string>
+    <string id="settings_narrow_default" scope="settings">Smal (standard)</string>
+    <string id="settings_wide" scope="settings">Bred</string>
+    <string id="settings_limit_bar_height" scope="settings">Begränsa stapelhöjden</string>
+    <string id="settings_step_goal_progress" scope="settings">Framsteg mot stegmål</string>
+    <string id="settings_floor_climb_progress" scope="settings">Framsteg för våningar uppför</string>
+    <string id="settings_act_min_progress" scope="settings">Mål för aktiva minuter, veckans framsteg</string>
+    <string id="settings_text_alignment_bottom_labels" scope="settings">Textjustering för nedre fältetiketter:</string>
+    <string id="settings_temperature_uv_precipitation" scope="settings">Temperatur, UV-index, nederbördsrisk</string>
+    <string id="settings_temperature_uv_wind" scope="settings">Temperatur, UV-index, vind</string>
+    <string id="settings_cgm_glucose_trend" scope="settings">CGM glukos + trend</string>
+    <string id="settings_cgm_age" scope="settings">CGM ålder (minuter)</string>
+    <string id="settings_weather_provider" scope="settings">Vädertjänst</string>
+    <string id="settings_garmin" scope="settings">Garmin</string>
+    <string id="settings_openweathermap" scope="settings">OpenWeatherMap (se FAQ 5.0.0 på ludw.github.io/faq för inställning)</string>
+    <string id="settings_open_meteo" scope="settings">Open-Meteo (gratis, ingen API-nyckel)</string>
+    <string id="settings_owm_api_key" scope="settings">OWM API-nyckel</string>
+    <string id="settings_owm_location_override" scope="settings">Ersätt plats (lat,lon t.ex. 51.5,-0.1 — lämna tomt för att använda Garmins plats)</string>
+    <string id="settings_owm_refresh_interval" scope="settings">Uppdateringsintervall för väder</string>
+    <string id="settings_uv_index_clear_sky" scope="settings">UV-index: klar himmel (endast Open-Meteo)</string>
+    <string id="settings_every_15_min" scope="settings">Var 15:e min</string>
+    <string id="settings_every_30_min" scope="settings">Var 30:e min</string>
+    <string id="settings_every_hour" scope="settings">Varje timme</string>
+    <string id="settings_every_2_hours" scope="settings">Varannan timme</string>
 </strings>
