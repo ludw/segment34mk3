@@ -1389,13 +1389,11 @@ class Segment34View extends WatchUi.WatchFace {
                     var sec_width = dc.getTextWidthInPixels(values[:dataSeconds], fontSmallData); 
                     var date_right_edge = baseX - halfClockWidth + textSideAdj + date_width;
                     var sec_left = baseX + halfClockWidth - textSideAdj - sec_width;
-                    var pos = sec_left - marginX;
-                    if((sec_left - date_right_edge) < 3 * marginX) {
-                        pos = (date_right_edge + sec_left) / 2;
-                        dc.drawText(pos, y1, fontSmallData, notifStr, Graphics.TEXT_JUSTIFY_CENTER);
-                    } else {
-                        dc.drawText(pos, y1, fontSmallData, notifStr, Graphics.TEXT_JUSTIFY_RIGHT);
-                    }
+                    // Centred between the date and the seconds, but never closer to the seconds than marginX
+                    var notif_width = dc.getTextWidthInPixels(notifStr, fontSmallData);
+                    var pos = (date_right_edge + sec_left + notif_width) / 2;
+                    if(pos > sec_left - marginX) { pos = sec_left - marginX; }
+                    dc.drawText(pos, y1, fontSmallData, notifStr, Graphics.TEXT_JUSTIFY_RIGHT);
                 }
             } else { // Date is centered, notification on left side
                 dc.drawText(baseX - halfClockWidth, y1, fontSmallData, notifStr, Graphics.TEXT_JUSTIFY_LEFT);
