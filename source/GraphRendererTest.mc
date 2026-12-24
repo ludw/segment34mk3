@@ -68,6 +68,19 @@ function testTemperatureYAxisLabelFollowsTemperatureUnit(logger as Test.Logger) 
     return celsius.equals("21") && gr.formatYAxisLabel(21.0f).equals("70");
 }
 
+// Rounding the base to the nearest metre could put it above the lowest reading, which then vanished.
+(:test)
+function testElevationBaseIsNeverAboveTheLowestReading(logger as Test.Logger) as Boolean {
+    var lows = [ -430.0f, -20.3f, -1.4f, -1.3f, -0.3f, 0.0f, 0.6f, 2.6f, 812.0f ];
+    for (var i = 0; i < lows.size(); i++) {
+        if (GraphRenderer.elevationBase(lows[i]) > lows[i]) {
+            logger.debug("base above " + lows[i]);
+            return false;
+        }
+    }
+    return true;
+}
+
 // Uses the simulator's temperature history, which varies over the two hours.
 (:test)
 function testTemperatureBarsStartAtTheColdestReading(logger as Test.Logger) as Boolean {

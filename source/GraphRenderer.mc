@@ -43,6 +43,11 @@ class GraphRenderer {
         return [yMin, yMax];
     }
 
+    // Bottom of the elevation graph: a little below the lowest reading, also below sea level.
+    static function elevationBase(minM as Numeric) as Float {
+        return Math.floor(minM * (minM < 0 ? 1.1 : 0.9)).toFloat();
+    }
+
     // Layout params (set via configure())
     hidden var _barWidth as Number = 2;
     hidden var _barSpacing as Number = 2;
@@ -416,12 +421,12 @@ class GraphRenderer {
         }
 
         // Set Y axis bounds for axis labels
-        // A little below the lowest reading, also when that is negative.
-        var yMinRaw = Math.round(min * (min < 0 ? 1.1 : 0.9));
+        var yMinRaw = 0.0; // what an empty bar stands for, where that is not zero
         if(dataSource == 0) {
             cachedGraphYMin = 0.0; cachedGraphYMax = 100.0;
         } else if(dataSource == 1) {
-            cachedGraphYMin = (min * (min < 0 ? 1.1 : 0.9)).toFloat();
+            yMinRaw = elevationBase(min);
+            cachedGraphYMin = yMinRaw;
             cachedGraphYMax = max.toFloat();
         } else if(dataSource == 4) {
             var bounds = pressureBoundsHpa(min, max);
