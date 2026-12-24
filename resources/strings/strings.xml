@@ -384,12 +384,12 @@
     <string id="settings_altitude_ft_2" scope="settings">Altitude (ft)</string>
     <string id="settings_training_status" scope="settings">Training status</string>
     <string id="settings_phone_connected" scope="settings">Phone connected</string>
-    <string id="settings_military_date_time" scope="settings">Millitary Date Time Group (UTC)</string>
+    <string id="settings_military_date_time" scope="settings">Military Date Time Group (UTC)</string>
     <string id="settings_current_location_lat_long" scope="settings">Current Location (Lat Long in Decimal Degrees)</string>
     <string id="settings_current_location_military" scope="settings">Current Location (Military Grid Reference System)</string>
     <string id="settings_current_location_accuracy" scope="settings">Current Location Accuracy</string>
     <string id="settings_line_2_above_clock" scope="settings">Line 2 above clock shows:</string>
-    <string id="settings_weather_conditions_precipitation_chance" scope="settings">Weather conditions + Percipitation chance</string>
+    <string id="settings_weather_conditions_precipitation_chance" scope="settings">Weather conditions + Precipitation chance</string>
     <string id="settings_line_below_clock" scope="settings">Line below clock shows:</string>
     <string id="settings_bottom_field_layout" scope="settings">Bottom field layout (number of digits per field)</string>
     <string id="settings_auto_default_layout" scope="settings">Auto - Default layout depending on screen size</string>
