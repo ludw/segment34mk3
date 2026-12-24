@@ -164,7 +164,7 @@ class OpenWeatherService {
             }
 
             var pop = entry.get("pop");
-            if (pop != null) { tmp["precipitationChance"] = ((pop as Float) * 100).toNumber(); }
+            if (pop != null) { tmp["precipitationChance"] = Math.round((pop as Float) * 100).toNumber(); }
 
             var rain = entry.get("rain") as Dictionary?;
             var snow = entry.get("snow") as Dictionary?;
@@ -211,7 +211,7 @@ class OpenWeatherService {
                 var dt = entry.get("dt");
                 var pop = entry.get("pop");
                 if (dt != null && pop != null) {
-                    rfDecided = (rf as RainForecast).feed(dt as Number, ((pop as Float) * 100).toNumber());
+                    rfDecided = (rf as RainForecast).feed(dt as Number, Math.round((pop as Float) * 100).toNumber());
                 }
             }
             if (i >= 7 && (rf == null || rfDecided)) {
