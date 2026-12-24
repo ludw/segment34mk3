@@ -150,88 +150,87 @@ class ValueResolver {
         return getValueByType(complicationType, width) + unit;
     }
 
+    // Range-split if chain rather than a switch: a Monkey C switch calls equals() once
+    // per case, and this runs a dozen times per screen update. Add a new type to the
+    // block that covers its number.
     function getValueByType(complicationType as Number, width as Number) as String {
         if (width == 0 || complicationType == -2) { return ""; }
-        var distFactor = (_propIsMetricDistance ? 0.001 : 0.000621371) as Float;
-        switch (complicationType) {
-            case -1: return formatDate(_propDateFormat, _propDateCustomFormat, _propFontSize, _propWeekOffset, _nowInfo);
-            case 0:  return _dataHelper.getActiveMinutesWeekFormatted();
-            case 1:  return _dataHelper.getDailyActiveMinutesFormatted();
-            case 2:  return _dataHelper.getDailyDistanceFormatted(_propIsMetricDistance, width);
-            case 3:  return _dataHelper.getFloorsClimbedFormatted();
-            case 4:  return _dataHelper.getMetersClimbedFormatted();
-            case 5:  return _dataHelper.getRecoveryTimeVal("%d");
-            case 6:  return _dataHelper.getVo2RunFormatted();
-            case 7:  return _dataHelper.getVo2BikeFormatted();
-            case 8:  return _dataHelper.getRespirationRateFormatted();
-            case 9:  return _dataHelper.getHeartRateFormatted();
-            case 10: return _dataHelper.getCaloriesFormatted();
-            case 11: return _dataHelper.getAltitudeMFormatted();
-            case 12: return _dataHelper.getStressFormatted();
-            case 13: return _dataHelper.getBBFormatted();
-            case 14: return _dataHelper.getAltitudeFtFormatted();
-            case 15: return secondaryTimezone(_propTzOffset1, width, _propIs24H, _propHourFormat, _propTzHourFormat);
-            case 16: return _dataHelper.getStepsFormatted(width);
-            case 17: return _dataHelper.getRawDistanceMFormatted();
-            case 18: return _dataHelper.getWheelchairPushesFormatted();
-            case 19: return _dataHelper.getWeeklyDistanceFromComplication(true, distFactor, width);
-            case 20: return _dataHelper.getWeeklyDistanceFromComplication(false, distFactor, width);
-            case 21: return _dataHelper.getTrainingStatusVal();
-            case 22:
-            case 26: return getBarometricPressureFormatted(complicationType, width);
-            case 23: return _dataHelper.getWeightKgFormatted(width);
-            case 24: return _dataHelper.getWeightLbsFormatted();
-            case 25: return _dataHelper.getActiveCaloriesFormatted();
-            case 27: return getWeekNumberFormatted();
-            case 28:
-            case 29: return formatDistanceByWidth(_dataHelper.getWeeklyDistance() * (_propIsMetricDistance ? 0.00001 : 0.00000621371), width);
-            case 30: return System.getSystemStats().battery.format("%d");
-            case 31: return _dataHelper.getBatteryDaysFormatted();
-            case 32: return _dataHelper.getNotificationCountFormatted();
-            case 33: return _dataHelper.getSolarIntensityFormatted();
-            case 34: return _weatherHelper.getSensorTemperatureFormatted();
-            case 35:
-            case 36: return _weatherHelper.getSunriseOrSunsetFormatted(complicationType, width, _nowMoment);
-            case 37: return secondaryTimezone(_propTzOffset2, width, _propIs24H, _propHourFormat, _propTzHourFormat);
-            case 38: var ac = System.getDeviceSettings().alarmCount; return (ac != null) ? ac.format("%d") : "0";
-            case 39: return _weatherHelper.getHighTempFormatted();
-            case 40: return _weatherHelper.getLowTempFormatted();
-            case 41: return _weatherHelper.getTemperature();
-            case 42: return _weatherHelper.getPrecipFormatted(width);
-            case 43: return _weatherHelper.getNextSunEventFormatted(width);
-            case 44: return getDateTimeGroup();
-            case 45: return _dataHelper.getCalendarEventVal(width);
-            case 46: return _dataHelper.getActiveTotalCaloriesFormatted();
-            case 47: return _dataHelper.getPulseOxVal("%d");
-            case 48: return _dataHelper.getLocationDecDegFormatted();
-            case 49: return _dataHelper.getLocationMgrsFormatted();
-            case 50: return _dataHelper.getLocationAccuracyFormatted(width);
-            case 51: return _weatherHelper.getUVIndex();
-            case 75: return _weatherHelper.getMaxUvIndexNext8h();
-            case 52: return _weatherHelper.getHumidity();
-            case 53: return _dataHelper.getCgmReading();
-            case 54: return _dataHelper.getCgmAge();
-            case 55: return _weatherHelper.getFeelsLike();
-            case 56: return hoursToNextSunEvent(_weatherCondition);
-            case 57: return _dataHelper.getRestingHeartRateFormatted();
-            case 58:
-            case 59:
-            case 65:
-            case 66:
-            case 67: return _dataHelper.getRecentActivityDistFormatted(complicationType, distFactor, width);
-            case 60: return _weatherHelper.getWeatherLine(true, _propWeatherFormat1);
-            case 61: return _weatherHelper.getWeatherLine(false, _propWeatherFormat2);
-            case 62: return _dataHelper.getActiveHoursWeekFormatted();
-            case 63:
-            case 64: return _weatherHelper.getCivilTwilightFormatted(complicationType, width);
-            case 68: return _dataHelper.getDailyCounterFormatted(_nowInfo);
-            case 69: return _weatherHelper.getNextCivilTwilightEventFormatted(width);
-            case 70:
-            case 71: return "";
-            case 72:
-            case 73: return _weatherHelper.getGoldenHourFormatted(complicationType, width);
-            case 74: return getMoonIllumination();
-            case 76: return _dataHelper.getSleepScoreFormatted();
+        if (complicationType < 16) {
+            if (complicationType == -1) { return formatDate(_propDateFormat, _propDateCustomFormat, _propFontSize, _propWeekOffset, _nowInfo); }
+            if (complicationType == 0) { return _dataHelper.getActiveMinutesWeekFormatted(); }
+            if (complicationType == 1) { return _dataHelper.getDailyActiveMinutesFormatted(); }
+            if (complicationType == 2) { return _dataHelper.getDailyDistanceFormatted(_propIsMetricDistance, width); }
+            if (complicationType == 3) { return _dataHelper.getFloorsClimbedFormatted(); }
+            if (complicationType == 4) { return _dataHelper.getMetersClimbedFormatted(); }
+            if (complicationType == 5) { return _dataHelper.getRecoveryTimeVal("%d"); }
+            if (complicationType == 6) { return _dataHelper.getVo2RunFormatted(); }
+            if (complicationType == 7) { return _dataHelper.getVo2BikeFormatted(); }
+            if (complicationType == 8) { return _dataHelper.getRespirationRateFormatted(); }
+            if (complicationType == 9) { return _dataHelper.getHeartRateFormatted(); }
+            if (complicationType == 10) { return _dataHelper.getCaloriesFormatted(); }
+            if (complicationType == 11) { return _dataHelper.getAltitudeMFormatted(); }
+            if (complicationType == 12) { return _dataHelper.getStressFormatted(); }
+            if (complicationType == 13) { return _dataHelper.getBBFormatted(); }
+            if (complicationType == 14) { return _dataHelper.getAltitudeFtFormatted(); }
+            if (complicationType == 15) { return secondaryTimezone(_propTzOffset1, width, _propIs24H, _propHourFormat, _propTzHourFormat); }
+        } else if (complicationType < 35) {
+            var distFactor = (_propIsMetricDistance ? 0.001 : 0.000621371) as Float;
+            if (complicationType == 16) { return _dataHelper.getStepsFormatted(width); }
+            if (complicationType == 17) { return _dataHelper.getRawDistanceMFormatted(); }
+            if (complicationType == 18) { return _dataHelper.getWheelchairPushesFormatted(); }
+            if (complicationType == 19) { return _dataHelper.getWeeklyDistanceFromComplication(true, distFactor, width); }
+            if (complicationType == 20) { return _dataHelper.getWeeklyDistanceFromComplication(false, distFactor, width); }
+            if (complicationType == 21) { return _dataHelper.getTrainingStatusVal(); }
+            if (complicationType == 22 || complicationType == 26) { return getBarometricPressureFormatted(complicationType, width); }
+            if (complicationType == 23) { return _dataHelper.getWeightKgFormatted(width); }
+            if (complicationType == 24) { return _dataHelper.getWeightLbsFormatted(); }
+            if (complicationType == 25) { return _dataHelper.getActiveCaloriesFormatted(); }
+            if (complicationType == 27) { return getWeekNumberFormatted(); }
+            if (complicationType == 28 || complicationType == 29) { return formatDistanceByWidth(_dataHelper.getWeeklyDistance() * (_propIsMetricDistance ? 0.00001 : 0.00000621371), width); }
+            if (complicationType == 30) { return System.getSystemStats().battery.format("%d"); }
+            if (complicationType == 31) { return _dataHelper.getBatteryDaysFormatted(); }
+            if (complicationType == 32) { return _dataHelper.getNotificationCountFormatted(); }
+            if (complicationType == 33) { return _dataHelper.getSolarIntensityFormatted(); }
+            if (complicationType == 34) { return _weatherHelper.getSensorTemperatureFormatted(); }
+        } else if (complicationType < 56) {
+            if (complicationType == 35 || complicationType == 36) { return _weatherHelper.getSunriseOrSunsetFormatted(complicationType, width, _nowMoment); }
+            if (complicationType == 37) { return secondaryTimezone(_propTzOffset2, width, _propIs24H, _propHourFormat, _propTzHourFormat); }
+            if (complicationType == 38) {
+                var ac = System.getDeviceSettings().alarmCount;
+                return (ac != null) ? ac.format("%d") : "0";
+            }
+            if (complicationType == 39) { return _weatherHelper.getHighTempFormatted(); }
+            if (complicationType == 40) { return _weatherHelper.getLowTempFormatted(); }
+            if (complicationType == 41) { return _weatherHelper.getTemperature(); }
+            if (complicationType == 42) { return _weatherHelper.getPrecipFormatted(width); }
+            if (complicationType == 43) { return _weatherHelper.getNextSunEventFormatted(width); }
+            if (complicationType == 44) { return getDateTimeGroup(); }
+            if (complicationType == 45) { return _dataHelper.getCalendarEventVal(width); }
+            if (complicationType == 46) { return _dataHelper.getActiveTotalCaloriesFormatted(); }
+            if (complicationType == 47) { return _dataHelper.getPulseOxVal("%d"); }
+            if (complicationType == 48) { return _dataHelper.getLocationDecDegFormatted(); }
+            if (complicationType == 49) { return _dataHelper.getLocationMgrsFormatted(); }
+            if (complicationType == 50) { return _dataHelper.getLocationAccuracyFormatted(width); }
+            if (complicationType == 51) { return _weatherHelper.getUVIndex(); }
+            if (complicationType == 52) { return _weatherHelper.getHumidity(); }
+            if (complicationType == 53) { return _dataHelper.getCgmReading(); }
+            if (complicationType == 54) { return _dataHelper.getCgmAge(); }
+            if (complicationType == 55) { return _weatherHelper.getFeelsLike(); }
+        } else {
+            var distFactor = (_propIsMetricDistance ? 0.001 : 0.000621371) as Float;
+            if (complicationType == 75) { return _weatherHelper.getMaxUvIndexNext8h(); }
+            if (complicationType == 56) { return hoursToNextSunEvent(_weatherCondition); }
+            if (complicationType == 57) { return _dataHelper.getRestingHeartRateFormatted(); }
+            if (complicationType == 58 || complicationType == 59 || (complicationType >= 65 && complicationType <= 67)) { return _dataHelper.getRecentActivityDistFormatted(complicationType, distFactor, width); }
+            if (complicationType == 60) { return _weatherHelper.getWeatherLine(true, _propWeatherFormat1); }
+            if (complicationType == 61) { return _weatherHelper.getWeatherLine(false, _propWeatherFormat2); }
+            if (complicationType == 62) { return _dataHelper.getActiveHoursWeekFormatted(); }
+            if (complicationType == 63 || complicationType == 64) { return _weatherHelper.getCivilTwilightFormatted(complicationType, width); }
+            if (complicationType == 68) { return _dataHelper.getDailyCounterFormatted(_nowInfo); }
+            if (complicationType == 69) { return _weatherHelper.getNextCivilTwilightEventFormatted(width); }
+            if (complicationType == 72 || complicationType == 73) { return _weatherHelper.getGoldenHourFormatted(complicationType, width); }
+            if (complicationType == 74) { return getMoonIllumination(); }
+            if (complicationType == 76) { return _dataHelper.getSleepScoreFormatted(); }
         }
         return "";
     }
@@ -259,24 +258,26 @@ class ValueResolver {
     }
 
     hidden function getUnitByType(complicationType as Number) as String {
-        switch (complicationType) {
-            case 10:
-            case 25:
-            case 46:
-                if (_unitKcal == null) { _unitKcal = Application.loadResource(Rez.Strings.UNIT_KCAL) as String; }
-                return _unitKcal as String;
-            case 11:
-                if (_unitM == null) { _unitM = Application.loadResource(Rez.Strings.UNIT_M) as String; }
-                return _unitM as String;
-            case 14:
-                if (_unitFt == null) { _unitFt = Application.loadResource(Rez.Strings.UNIT_FT) as String; }
-                return _unitFt as String;
-            case 16:
-                if (_unitSteps == null) { _unitSteps = Application.loadResource(Rez.Strings.UNIT_STEPS) as String; }
-                return _unitSteps as String;
-            case 18:
-                if (_unitPushes == null) { _unitPushes = Application.loadResource(Rez.Strings.UNIT_PUSHES) as String; }
-                return _unitPushes as String;
+        if (complicationType < 10 || complicationType > 46) { return ""; }
+        if (complicationType == 10 || complicationType == 25 || complicationType == 46) {
+            if (_unitKcal == null) { _unitKcal = Application.loadResource(Rez.Strings.UNIT_KCAL) as String; }
+            return _unitKcal as String;
+        }
+        if (complicationType == 11) {
+            if (_unitM == null) { _unitM = Application.loadResource(Rez.Strings.UNIT_M) as String; }
+            return _unitM as String;
+        }
+        if (complicationType == 14) {
+            if (_unitFt == null) { _unitFt = Application.loadResource(Rez.Strings.UNIT_FT) as String; }
+            return _unitFt as String;
+        }
+        if (complicationType == 16) {
+            if (_unitSteps == null) { _unitSteps = Application.loadResource(Rez.Strings.UNIT_STEPS) as String; }
+            return _unitSteps as String;
+        }
+        if (complicationType == 18) {
+            if (_unitPushes == null) { _unitPushes = Application.loadResource(Rez.Strings.UNIT_PUSHES) as String; }
+            return _unitPushes as String;
         }
         return "";
     }

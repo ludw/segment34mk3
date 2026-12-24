@@ -23,6 +23,12 @@ class WeatherStorage {
     }
 
     function store() as Void {
+        var cc = null;
+        if (Weather has :getCurrentConditions) {
+            cc = Weather.getCurrentConditions();
+        }
+        if (cc == null) { return; } // nothing to save yet: keep what is stored
+
         var now = Time.now().value();
         var sysStats = System.getSystemStats();
 
@@ -34,30 +40,24 @@ class WeatherStorage {
             isLowMem = false;
         }
 
-        var cc = null;
-        if (Weather has :getCurrentConditions) {
-            cc = Weather.getCurrentConditions();
-        }
         var newCcHash = _ccHash(cc);
 
         if (_lastCcHash == null || _lastCcHash != newCcHash || _lastCcStoreTime == null || now - _lastCcStoreTime >= 1800) {
             var cc_data = {} as Dictionary;
-            if(cc != null) {
-                if(cc.observationLocationPosition != null) {
-                    cc_data["observationLocationPosition"] = cc.observationLocationPosition.toDegrees();
-                }
-                if(cc.condition != null) { cc_data["condition"] = cc.condition; }
-                if(cc.highTemperature != null) { cc_data["highTemperature"] = cc.highTemperature; }
-                if(cc.lowTemperature != null) { cc_data["lowTemperature"] = cc.lowTemperature; }
-                if(cc.precipitationChance != null) { cc_data["precipitationChance"] = cc.precipitationChance; }
-                if(cc.relativeHumidity != null) { cc_data["relativeHumidity"] = cc.relativeHumidity; }
-                if(cc.temperature != null) { cc_data["temperature"] = cc.temperature; }
-                if(cc.feelsLikeTemperature != null) { cc_data["feelsLikeTemperature"] = cc.feelsLikeTemperature; }
-                if(cc.windBearing != null) { cc_data["windBearing"] = cc.windBearing; }
-                if(cc.windSpeed != null) { cc_data["windSpeed"] = cc.windSpeed; }
-                if((cc has :uvIndex) && cc.uvIndex != null) { cc_data["uvIndex"] = cc.uvIndex; }
-                if(cc.observationTime != null) { cc_data["observationTime"] = cc.observationTime.value(); }
+            if(cc.observationLocationPosition != null) {
+                cc_data["observationLocationPosition"] = cc.observationLocationPosition.toDegrees();
             }
+            if(cc.condition != null) { cc_data["condition"] = cc.condition; }
+            if(cc.highTemperature != null) { cc_data["highTemperature"] = cc.highTemperature; }
+            if(cc.lowTemperature != null) { cc_data["lowTemperature"] = cc.lowTemperature; }
+            if(cc.precipitationChance != null) { cc_data["precipitationChance"] = cc.precipitationChance; }
+            if(cc.relativeHumidity != null) { cc_data["relativeHumidity"] = cc.relativeHumidity; }
+            if(cc.temperature != null) { cc_data["temperature"] = cc.temperature; }
+            if(cc.feelsLikeTemperature != null) { cc_data["feelsLikeTemperature"] = cc.feelsLikeTemperature; }
+            if(cc.windBearing != null) { cc_data["windBearing"] = cc.windBearing; }
+            if(cc.windSpeed != null) { cc_data["windSpeed"] = cc.windSpeed; }
+            if((cc has :uvIndex) && cc.uvIndex != null) { cc_data["uvIndex"] = cc.uvIndex; }
+            if(cc.observationTime != null) { cc_data["observationTime"] = cc.observationTime.value(); }
 
             cc_data["timestamp"] = now;
             Application.Storage.setValue("current_conditions", cc_data);
@@ -143,21 +143,6 @@ class WeatherStorage {
         }
         var hf_data = Application.Storage.getValue("hourly_forecast") as Array?;
 
-        // Find the nearest forecast entry by absolute time distance (past or future).
-        // Used to supplement fields missing from current conditions (e.g. windGust,
-        // precipitationAmount which OWM only reports "where available" in current obs).
-        var nearestEntry = null as Dictionary?;
-        if (hf_data != null) {
-            var nearestDist = 2147483647;
-            for (var i = 0; i < hf_data.size(); i++) {
-                var ft = hf_data[i].get("forecastTime") as Number?;
-                if (ft == null) { continue; }
-                var diff = now - ft;
-                if (diff < 0) { diff = -diff; }
-                if (diff < nearestDist) { nearestDist = diff; nearestEntry = hf_data[i]; }
-            }
-        }
-
         // Current conditions are valid for at least 1 hour (Garmin path), or until the
         // first forecast slot starts — whichever is later. For OWM the first slot is always
         // in the future (~3h boundary), so this covers the gap without regressing Garmin.
@@ -185,11 +170,12 @@ class WeatherStorage {
             ret.observationTimestamp = obsTime as Number;
             // OWM only includes windGust and precipitationAmount "where available" in
             // current conditions. Fill gaps from the nearest forecast entry.
-            if (ret.windGust == null && nearestEntry != null) {
-                ret.windGust = nearestEntry.get("windGust") as Float;
-            }
-            if (ret.precipitationAmount == null && nearestEntry != null) {
-                ret.precipitationAmount = nearestEntry.get("precipitationAmount") as Float;
+            if (hf_data != null && (ret.windGust == null || ret.precipitationAmount == null)) {
+                var nearestEntry = _nearestEntry(hf_data, now);
+                if (nearestEntry != null) {
+                    if (ret.windGust == null) { ret.windGust = nearestEntry.get("windGust") as Float; }
+                    if (ret.precipitationAmount == null) { ret.precipitationAmount = nearestEntry.get("precipitationAmount") as Float; }
+                }
             }
         } else {
             if(hf_data == null) { return ret; }
@@ -201,7 +187,8 @@ class WeatherStorage {
                 var ft = hf_data[i].get("forecastTime") as Number?;
                 if (ft == null) { continue; }
                 var forecast_age = now - ft;
-                if(forecast_age >= 0 and forecast_age < bestAge) {
+                if(forecast_age < 0) { break; } // oldest first: the rest are in the future too
+                if(forecast_age < bestAge) {
                     bestAge = forecast_age;
                     bestEntry = hf_data[i];
                 }
@@ -231,8 +218,28 @@ class WeatherStorage {
         return ret;
     }
 
+    // Forecast entry closest in time to now, past or future. Every provider stores the
+    // forecast oldest first, so the search can stop once the distance starts growing.
+    hidden function _nearestEntry(hf_data as Array, now as Number) as Dictionary? {
+        var nearest = null as Dictionary?;
+        var nearestDist = 2147483647;
+        var count = hf_data.size();
+        for (var i = 0; i < count; i++) {
+            var ft = hf_data[i].get("forecastTime") as Number?;
+            if (ft == null) { continue; }
+            var diff = now - ft;
+            if (diff < 0) { diff = -diff; }
+            if (diff < nearestDist) {
+                nearestDist = diff;
+                nearest = hf_data[i];
+            } else if (diff > nearestDist) {
+                break;
+            }
+        }
+        return nearest;
+    }
+
     hidden function _ccHash(cc) as Number {
-        if (cc == null) { return 0; }
         var h = 17;
         var t = (cc.temperature != null) ? cc.temperature.toNumber() : -127;
         h = 31 * h + t;
