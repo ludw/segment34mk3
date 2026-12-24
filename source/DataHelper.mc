@@ -755,7 +755,11 @@ class DataHelper {
 
     function getRestingHeartRateFormatted() as String {
         var profile = UserProfile.getProfile();
-        if (profile.restingHeartRate != null) { return profile.restingHeartRate.format("%d"); }
+        // The average is worked out from recorded data. restingHeartRate is the value set in the
+        // user profile, which does not change from day to day.
+        var rhr = profile.averageRestingHeartRate;
+        if (rhr == null) { rhr = profile.restingHeartRate; }
+        if (rhr != null) { return rhr.format("%d"); }
         return "";
     }
 
