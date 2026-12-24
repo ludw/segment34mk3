@@ -1,5 +1,8 @@
+import Toybox.Application;
+import Toybox.Background;
 import Toybox.Test;
 import Toybox.Lang;
+import Toybox.Weather;
 
 // Unit tests for OpenWeatherService.owmCodeToGarmin()
 // OWM weather code → Garmin condition enum mapping.
@@ -45,4 +48,42 @@ function testOwmCodeClouds(logger as Test.Logger) as Boolean {
 (:test)
 function testOwmCodeUnknown(logger as Test.Logger) as Boolean {
     return OpenWeatherService.owmCodeToGarmin(999) == 53;
+}
+
+(:test)
+function testOwmCodeFreezingRainAndSleet(logger as Test.Logger) as Boolean {
+    return OpenWeatherService.owmCodeToGarmin(511) == Weather.CONDITION_FREEZING_RAIN
+        && OpenWeatherService.owmCodeToGarmin(611) == Weather.CONDITION_SLEET
+        && OpenWeatherService.owmCodeToGarmin(612) == Weather.CONDITION_SLEET
+        && OpenWeatherService.owmCodeToGarmin(613) == Weather.CONDITION_SLEET;
+}
+
+(:test)
+function testOwmCodeSmokeSquallTornado(logger as Test.Logger) as Boolean {
+    return OpenWeatherService.owmCodeToGarmin(711) == Weather.CONDITION_SMOKE
+        && OpenWeatherService.owmCodeToGarmin(771) == Weather.CONDITION_SQUALL
+        && OpenWeatherService.owmCodeToGarmin(781) == Weather.CONDITION_TORNADO;
+}
+
+(:test)
+function testOwmCodeSnowShowersAreSnow(logger as Test.Logger) as Boolean {
+    return OpenWeatherService.owmCodeToGarmin(620) == Weather.CONDITION_LIGHT_SNOW
+        && OpenWeatherService.owmCodeToGarmin(621) == Weather.CONDITION_SNOW
+        && OpenWeatherService.owmCodeToGarmin(622) == Weather.CONDITION_HEAVY_SNOW;
+}
+
+(:test)
+function testOwmTemperaturesAreRounded(logger as Test.Logger) as Boolean {
+    new OpenWeatherService().onCurrentResponse(200, { "main" => { "temp" => 21.9f } });
+    new OpenWeatherService().onForecastResponse(200, { "list" => [
+        { "main" => { "temp" => -0.6f, "temp_max" => 23.6f, "temp_min" => -0.6f } }
+    ] });
+    var cc = Application.Storage.getValue("current_conditions") as Dictionary;
+    var hf = Application.Storage.getValue("hourly_forecast") as Array;
+    var ok = cc["temperature"] == 22 && cc["highTemperature"] == 24 && cc["lowTemperature"] == -1
+        && (hf[0] as Dictionary)["temperature"] == -1;
+    var keys = [ "current_conditions", "hourly_forecast", "owm_forecast_high", "owm_forecast_low", "wx_last_update" ];
+    for (var i = 0; i < keys.size(); i++) { Application.Storage.deleteValue(keys[i]); }
+    Background.deleteTemporalEvent();
+    return ok;
 }

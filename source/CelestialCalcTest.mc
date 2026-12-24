@@ -146,3 +146,32 @@ function testMoonIllumination2026AugEclipseFullMoon(logger as Test.Logger) as Bo
     var illum = moonIlluminationPercent(2026, 8, 28);
     return illum >= 97 && illum <= 100;
 }
+// ── Civil twilight and golden hour ────────────────────────────────────────────
+// Expected offsets come from the hour-angle equation with the true solar declination:
+// seconds between sunrise/sunset and the sun passing -6 (twilight) or +6 (golden hour) degrees.
+
+(:test)
+function testCivilTwilightSouthernHemisphere(logger as Test.Logger) as Boolean {
+    // Sydney, December solstice: half day 25941 s, civil dawn 1750 s before sunrise.
+    var res = getCivilTwilight(-33.9d, new Time.Moment(1000000), new Time.Moment(1000000 + 2 * 25941)) as Array;
+    var dawn = 1000000 - (res[0] as Time.Moment).value();
+    var dusk = (res[1] as Time.Moment).value() - (1000000 + 2 * 25941);
+    return dawn > 1690 && dawn < 1810 && dusk > 1690 && dusk < 1810;
+}
+
+(:test)
+function testGoldenHourSouthernHemisphere(logger as Test.Logger) as Boolean {
+    // Sydney, equinox: half day 21841 s, sun reaches +6 degrees 1977 s after sunrise.
+    var res = getSolarHorizonEvent(-33.9f, new Time.Moment(1000000), new Time.Moment(1000000 + 2 * 21841), 6.0f) as Array;
+    var rise = (res[0] as Time.Moment).value() - 1000000;
+    var set = (1000000 + 2 * 21841) - (res[1] as Time.Moment).value();
+    return rise > 1917 && rise < 2037 && set > 1917 && set < 2037;
+}
+
+(:test)
+function testCivilTwilightNorthernHemisphere(logger as Test.Logger) as Boolean {
+    // Stockholm, June: half day 33498 s, civil dawn 5486 s before sunrise.
+    var res = getCivilTwilight(59.3d, new Time.Moment(1000000), new Time.Moment(1000000 + 2 * 33498)) as Array;
+    var dawn = 1000000 - (res[0] as Time.Moment).value();
+    return dawn > 5426 && dawn < 5546;
+}

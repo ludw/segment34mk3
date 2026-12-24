@@ -59,6 +59,7 @@ class GraphRenderer {
     hidden var _propGraphYAxisLabels as Boolean = false;
     hidden var _xLabelYOffset as Number = 0;
     hidden var _propIs24H as Boolean = false;
+    var tempUnit as String = "C";
     hidden var _propIsMetricDistance as Boolean = true;
     hidden var _propPressureUnit as Number = 0;
 
@@ -305,6 +306,9 @@ class GraphRenderer {
         if (_propGraphData == 4) {
             return formatPressure(val, 4, _propPressureUnit);
         }
+        if (_propGraphData == 6 && tempUnit.equals("F")) { // the history is in Celsius
+            return formatTemperature(convertTemperature(val, "F"), false, "F");
+        }
         return formatGraphAxisValue(val);
     }
 
@@ -412,11 +416,12 @@ class GraphRenderer {
         }
 
         // Set Y axis bounds for axis labels
-        var yMinRaw = Math.round(min * 0.9);
+        // A little below the lowest reading, also when that is negative.
+        var yMinRaw = Math.round(min * (min < 0 ? 1.1 : 0.9));
         if(dataSource == 0) {
             cachedGraphYMin = 0.0; cachedGraphYMax = 100.0;
         } else if(dataSource == 1) {
-            cachedGraphYMin = (min * 0.9).toFloat();
+            cachedGraphYMin = (min * (min < 0 ? 1.1 : 0.9)).toFloat();
             cachedGraphYMax = max.toFloat();
         } else if(dataSource == 4) {
             var bounds = pressureBoundsHpa(min, max);
@@ -431,7 +436,7 @@ class GraphRenderer {
         } else if(dataSource == 5 or dataSource == 7) {
             cachedGraphYMin = 0.0; cachedGraphYMax = 100.0;
         } else if(dataSource == 6) {
-            cachedGraphYMin = min.toFloat(); cachedGraphYMax = max.toFloat();
+            cachedGraphYMin = (min < 0 ? yMinRaw : min).toFloat(); cachedGraphYMax = max.toFloat();
         }
 
         // Allocate one slot per display column, each covering an equal slice of the history window (2h, or 6h for pressure).
@@ -461,7 +466,7 @@ class GraphRenderer {
             base = hrMin;
             range = max - hrMin;
             if(range < 0) { range = 0; }
-        } else if(dataSource == 1 or dataSource == 4) {
+        } else if(dataSource == 1 or dataSource == 4 or (dataSource == 6 and min < 0)) {
             base = yMinRaw;
             range = max - yMinRaw;
         } else if(dataSource == 3) {

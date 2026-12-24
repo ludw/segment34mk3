@@ -60,6 +60,15 @@ function testPressureYAxisLabelShowsFullHpaNot1K(logger as Test.Logger) as Boole
 }
 
 (:test)
+function testTemperatureYAxisLabelFollowsTemperatureUnit(logger as Test.Logger) as Boolean {
+    var gr = new GraphRenderer();
+    gr.configure(2, 2, 40, 60, 2, null, 8, 6, 0, false, true, 0, true, true, 0);
+    var celsius = gr.formatYAxisLabel(21.0f);
+    gr.tempUnit = "F";
+    return celsius.equals("21") && gr.formatYAxisLabel(21.0f).equals("70");
+}
+
+(:test)
 function testHistoryWindowOthersAreTwoHours(logger as Test.Logger) as Boolean {
     return GraphRenderer.historyWindowSecs(0) == 7200
         && GraphRenderer.historyWindowSecs(2) == 7200

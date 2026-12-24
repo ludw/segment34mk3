@@ -245,7 +245,8 @@ class Segment34View extends WatchUi.WatchFace {
         graphRenderer.configure(
             graphBarWidth, graphBarSpacing, graphTargetWidth, graphHalfWidth, halfMarginY,
             fontLabel, labelHeight, propGraphData, propGraphStyle, propGraphXAxisLabels, propGraphYAxisLabels,
-            propFontSize == 1 ? 1 : 0, propIs24H, propIsMetricDistance, propPressureUnit
+            propFontSize == 1 ? 1 : 0, formatHour(13, propIs24H, propHourFormat) == 13, /* 24h axis */
+            propIsMetricDistance, propPressureUnit
         );
 
         var bottomFieldWidth = bottomDataWidth * 5;
@@ -1072,7 +1073,7 @@ class Segment34View extends WatchUi.WatchFace {
 
     function onPartialUpdate(dc) {
         if(canBurnIn) { return; }
-        if(!propAlwaysShowSeconds) { return; }
+        if(!propAlwaysShowSeconds or propSecondsShows != -3) { return; } // the field may show something else
         doesPartialUpdate = true;
 
         // Runs every second against a tight power budget: getClockTime() is far cheaper
@@ -1255,6 +1256,7 @@ class Segment34View extends WatchUi.WatchFace {
             try { weatherCondition = weatherStorage.read(); } catch(e) {}
         }
         cachedTempUnit = weatherHelper.getTempUnit(propTempUnit);
+        graphRenderer.tempUnit = cachedTempUnit;
         weatherHelper.update(weatherCondition, wxError, cachedTempUnit, propShowTempUnit, propWindUnit, propPrecipAmountUnit, propIs24H, propHourFormat);
     }
 
@@ -1311,7 +1313,8 @@ class Segment34View extends WatchUi.WatchFace {
 
         if(!aod) {
             // Draw Clock
-            if(propClockOutlineStyle != 5) {
+            // "Just the outline" needs the outline font, which only AMOLED watches have
+            if(propClockOutlineStyle != 5 or fontClockOutline == null) {
                 dc.setColor(theme.colors[clockBg], Graphics.COLOR_TRANSPARENT);
                 if(propShowClockBg and !aod) {
                     dc.drawText(baseX, baseY, fontClock, clockBgText, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
@@ -1689,6 +1692,7 @@ class Segment34View extends WatchUi.WatchFace {
         // maxSideBarHeight equals clockHeight when limitBarHeight is off, so
         // this formula is correct in both cases.
         var barHeight = Math.round(barVal * (maxSideBarHeight / 100.0)).toNumber();
+        if (propLimitBarHeight && barHeight > maxSideBarHeight) { barHeight = maxSideBarHeight; } // a goal over 100%
         var barBottom = baseY + halfClockHeight + barBottomAdj;
 
         var barColor = useDynamic ? dataHelper.getStressColor(barVal) : theme.colors[baseColor];

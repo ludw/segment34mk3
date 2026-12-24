@@ -5,16 +5,16 @@ import Toybox.Time;
 
 function formatTemperature(temp, propShowTempUnit as Boolean, tempUnit as String) as String {
     if(propShowTempUnit) {
-        return temp.format("%d") + tempUnit;
+        return Math.round(temp).toNumber() + tempUnit;
     }
-    return temp.format("%d");
+    return Math.round(temp).toNumber().format("%d");
 }
 
 function convertTemperature(temp as Numeric, unit as String) as Numeric {
     if(unit.equals("C")) {
         return temp;
     } else {
-        return ((temp * 9/5) + 32);
+        return ((temp * 1.8) + 32);
     }
 }
 
@@ -148,7 +148,9 @@ function getSolarHorizonEvent(lat_deg as Numeric, sunrise as Time.Moment, sunset
     var ratio = sin_h0_sun / R;
     if (ratio < -1.0 || ratio > 1.0) { return null; }
     var alpha = Math.atan2(b, a);
-    var dec = alpha - Math.acos(ratio);
+    // The declination is the solution within +-90 degrees, which is on the other side of
+    // alpha south of the equator.
+    var dec = b < 0 ? alpha + Math.acos(ratio) : alpha - Math.acos(ratio);
 
     // Hour angle for the requested h0
     var cos_H = (Math.sin(h0_deg * PI / 180.0) - Math.sin(lat) * Math.sin(dec)) /
