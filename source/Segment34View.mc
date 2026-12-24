@@ -1680,7 +1680,7 @@ class Segment34View extends WatchUi.WatchFace {
     // Draw one side bar.
     //   barX       - left X of the bar rectangle
     //   clockEdgeX - the clock-face edge nearest to this bar (used for movebar tick extent)
-    //   barVal     - current value as a percentage (0–100)
+    //   barVal     - current value as a percentage (0–100, more for a beaten goal)
     //   baseColor  - default color index from theme.colors
     //   showsType  - what the bar is configured to show (6 = movebar)
     //   useDynamic - true when stress dynamic color should be applied
@@ -1692,7 +1692,9 @@ class Segment34View extends WatchUi.WatchFace {
         // maxSideBarHeight equals clockHeight when limitBarHeight is off, so
         // this formula is correct in both cases.
         var barHeight = Math.round(barVal * (maxSideBarHeight / 100.0)).toNumber();
-        if (propLimitBarHeight && barHeight > maxSideBarHeight) { barHeight = maxSideBarHeight; } // a goal over 100%
+        // A beaten goal makes the bar grow past the clock. That quirk is wanted: it shows by
+        // how much. Only Limit Bar Height stops it.
+        if (propLimitBarHeight && barHeight > maxSideBarHeight) { barHeight = maxSideBarHeight; }
         var barBottom = baseY + halfClockHeight + barBottomAdj;
 
         var barColor = useDynamic ? dataHelper.getStressColor(barVal) : theme.colors[baseColor];
@@ -1800,6 +1802,11 @@ class Segment34View extends WatchUi.WatchFace {
     (:Square)
     hidden function loadBottomField2Property() as Void {
         propBottomField2Shows = Application.Properties.getValue("bottomField2Shows") as Number;
+        // With the first field hidden the second takes its place, centred
+        if(propBottomFieldShows == -2) {
+            propBottomFieldShows = propBottomField2Shows;
+            propBottomField2Shows = -2;
+        }
         bottomGraphRenderer2.clearCache();
     }
 

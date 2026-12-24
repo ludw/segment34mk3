@@ -195,7 +195,7 @@ class WeatherDisplayHelper {
     function getUVIndex() as String {
         var ret = "";
         if (_w != null and (_w as StoredWeather).uvIndex != null) {
-            ret = (_w as StoredWeather).uvIndex.format("%d");
+            ret = Math.round((_w as StoredWeather).uvIndex).toNumber().format("%d");
         }
         return ret;
     }
@@ -228,7 +228,7 @@ class WeatherDisplayHelper {
         if (_maxUvNext8h == null) {
             var hf_data = Application.Storage.getValue("hourly_forecast") as Array?;
             var maxUv = maxUvIndexNext8h(hf_data, Time.now().value());
-            _maxUvNext8h = (maxUv != null) ? (maxUv as Float).format("%d") : "";
+            _maxUvNext8h = (maxUv != null) ? Math.round(maxUv as Float).toNumber().format("%d") : "";
         }
         return _maxUvNext8h as String;
     }

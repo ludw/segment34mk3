@@ -682,7 +682,7 @@ class DataHelper {
         var info = ActivityMonitor.getInfo();
         if (info.steps != null) {
             var steps = info.steps;
-            if (width >= 5 || (width == 4 && steps < 10000)) { return steps.format("%d"); }
+            if (width >= 5 || steps < 1000 || (width == 4 && steps < 10000)) { return steps.format("%d"); }
             return (steps / 1000).format("%d") + "K";
         }
         return "";

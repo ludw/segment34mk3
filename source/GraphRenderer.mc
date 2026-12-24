@@ -436,7 +436,8 @@ class GraphRenderer {
         } else if(dataSource == 5 or dataSource == 7) {
             cachedGraphYMin = 0.0; cachedGraphYMax = 100.0;
         } else if(dataSource == 6) {
-            cachedGraphYMin = (min < 0 ? yMinRaw : min).toFloat(); cachedGraphYMax = max.toFloat();
+            cachedGraphYMin = min.toFloat(); cachedGraphYMax = max.toFloat();
+            yMinRaw = min - 1; // a degree under the coldest reading, so that it still has a bar
         }
 
         // Allocate one slot per display column, each covering an equal slice of the history window (2h, or 6h for pressure).
@@ -466,7 +467,7 @@ class GraphRenderer {
             base = hrMin;
             range = max - hrMin;
             if(range < 0) { range = 0; }
-        } else if(dataSource == 1 or dataSource == 4 or (dataSource == 6 and min < 0)) {
+        } else if(dataSource == 1 or dataSource == 4 or dataSource == 6) {
             base = yMinRaw;
             range = max - yMinRaw;
         } else if(dataSource == 3) {
