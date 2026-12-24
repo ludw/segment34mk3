@@ -98,6 +98,8 @@ Each device is assigned to exactly one screen-size family. `monkey.jungle` speci
 | `Round454` | 454×454 | AMOLED |
 | `Square`   | 448×486 | AMOLED (Venu X1) |
 
+Launcher icons other than 40×40 live in `resources-icon<size>/`; a new device with another size also needs a `resourcePath` line in `monkey.jungle`.
+
 Additionally `MIP` and `AMOLED` annotations gate display-technology-specific code (e.g., burn-in protection, color depth). `background_excluded` marks code that must not be compiled into the background context; `background` marks code that runs only in the background.
 
 Many methods—especially `loadResources()`—have one implementation per screen family, each annotated with the appropriate tag. When adding a new per-device variant, add the annotation to every overloaded method and the matching `excludeAnnotations` entry in `monkey.jungle`.
