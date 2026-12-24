@@ -452,6 +452,13 @@ class SensorHistoryModule(Host):
         return self._iter(o, 22.0, 2.0)
 
 
+class LangModule(Host):
+    ciq_name = "Lang"
+
+    def __init__(self):
+        self.Number = Box("Lang.Number")
+
+
 class MathModule(Host):
     ciq_name = "Math"
     PI = math.pi
@@ -592,7 +599,7 @@ class World:
             "Toybox_Activity": ActivityModule(self), "Toybox_Complications": ComplicationsModule(self),
             "Toybox_Weather": WeatherModule(self), "Toybox_UserProfile": UserProfileModule(self),
             "Toybox_SensorHistory": SensorHistoryModule(self), "Toybox_Math": MathModule(),
-            "Toybox_Position": PositionModule(),
+            "Toybox_Position": PositionModule(), "Toybox_Lang": LangModule(),
         }
         self.modules["Toybox_Time_Gregorian"] = self.modules["Toybox_Time"].Gregorian
         self.modules["Toybox_Application_Properties"] = self.modules["Toybox_Application"].Properties
@@ -618,7 +625,9 @@ class World:
         return ViewSuper()
 
     def isa(self, v, cls):
-        raise NotImplementedError("instanceof")
+        if cls is self.modules["Toybox_Lang"].Number:
+            return type(v) is int
+        raise NotImplementedError("instanceof %s" % cls.ciq_name)
 
     def bind_resources(self):
         """Give every Rez id a distinct value, as the firmware does at app load."""

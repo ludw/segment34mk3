@@ -155,6 +155,7 @@ class ValueResolver {
     // block that covers its number.
     function getValueByType(complicationType as Number, width as Number) as String {
         if (width == 0 || complicationType == -2) { return ""; }
+        if (!((complicationType as Object?) instanceof Lang.Number)) { return ""; } // < and == below need one
         if (complicationType < 16) {
             if (complicationType == -1) { return formatDate(_propDateFormat, _propDateCustomFormat, _propFontSize, _propWeekOffset, _nowInfo); }
             if (complicationType == 0) { return _dataHelper.getActiveMinutesWeekFormatted(); }
@@ -258,7 +259,7 @@ class ValueResolver {
     }
 
     hidden function getUnitByType(complicationType as Number) as String {
-        if (complicationType < 10 || complicationType > 46) { return ""; }
+        if (!((complicationType as Object?) instanceof Lang.Number) || complicationType < 10 || complicationType > 46) { return ""; }
         if (complicationType == 10 || complicationType == 25 || complicationType == 46) {
             if (_unitKcal == null) { _unitKcal = Application.loadResource(Rez.Strings.UNIT_KCAL) as String; }
             return _unitKcal as String;
