@@ -23,7 +23,7 @@ The watchface features the following:
 https://github.com/ludw/segment34mk3/blob/main/FAQ.md
 
 ## IQ Store Listing
-https://apps.garmin.com/apps/aa85d03d-ab89-4e06-b8c6-71a014198593
+https://apps.garmin.com/apps/7f69a012-cfba-4519-879c-92fc556e0644
 
 ## Buy me a coffee (if you want to)
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/M4M51A1RGV)
@@ -98,7 +98,7 @@ For refactorings and optimizations keep in mind that:
 
 2.1
 - Option to show a small graph instead of the bottom 5 digit field
-- Percipitation chance or amount next 8h as graph
+- Precipitation chance or amount next 8h as graph
 - Option for max UV index next 8h
 - Toggle for UV index for clear sky or incl cloud coverage
 
@@ -134,7 +134,7 @@ v1.2
 
 v1.11
 - Big refactoring of the code, let me know if you spot any new issues
-- Fix for gusts and percipitation amount
+- Fix for gusts and precipitation amount
 - New options to show line graph instead of histogram
 
 v0.10
