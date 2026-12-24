@@ -23,7 +23,7 @@ The watchface features the following:
 https://github.com/ludw/segment34mk3/blob/main/FAQ.md
 
 ## IQ Store Listing
-https://apps.garmin.com/apps/aa85d03d-ab89-4e06-b8c6-71a014198593
+https://apps.garmin.com/apps/7f69a012-cfba-4519-879c-92fc556e0644
 
 ## Buy me a coffee (if you want to)
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/M4M51A1RGV)
@@ -83,6 +83,23 @@ For refactorings and optimizations keep in mind that:
 - Weekly elevation climb
 
 ## Change log
+3.2
+- Lower CPU usage
+- Pressure graph scale follows the readings, so that changes are easier to see
+- Temperature graph bars start just below the coldest reading
+- Resting heart rate shows your measured average instead of the value set in your profile
+- Temperatures, UV index and rain chance are rounded instead of cut off, and Fahrenheit is more accurate
+- Fixed wrong weather conditions with Open-Meteo and OpenWeatherMap (freezing rain showed as tornado)
+- Fixed Open-Meteo daily high/low using the wrong hours
+- Fixed civil dawn/dusk and golden hour south of the equator
+- Fixed overlap between seconds and the fields next to them
+- Fixed missing time on MIP screens with the outline only clock style
+- Fixed graph issues with hour labels, temperatures in Fahrenheit and readings below or near zero
+- Fixed side bars going past the limit line
+- Fixed steps below 1000 showing as 0K, and negative solar intensity
+- Fixed monthly run distance, negative timezone offsets and the second bottom field on Venu X1
+- Fixed some crashes, missing sleep labels and spelling mistakes
+
 3.1
 - Support for Enduro 4, Marq gen3 and Approach S72
 - Support for 240x240 devices Fenix 7s and Fenix 7s pro thanks to aliasadrashid
@@ -98,7 +115,7 @@ For refactorings and optimizations keep in mind that:
 
 2.1
 - Option to show a small graph instead of the bottom 5 digit field
-- Percipitation chance or amount next 8h as graph
+- Precipitation chance or amount next 8h as graph
 - Option for max UV index next 8h
 - Toggle for UV index for clear sky or incl cloud coverage
 
@@ -134,7 +151,7 @@ v1.2
 
 v1.11
 - Big refactoring of the code, let me know if you spot any new issues
-- Fix for gusts and percipitation amount
+- Fix for gusts and precipitation amount
 - New options to show line graph instead of histogram
 
 v0.10
