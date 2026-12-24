@@ -558,7 +558,8 @@ class World:
         self.history_samples = 120
         self.device_settings = dict(screenWidth=size, screenHeight=size, requiresBurnInProtection=amoled,
                                     is24Hour=True, distanceUnits=0, temperatureUnits=0, alarmCount=1,
-                                    notificationCount=0, phoneConnected=True, doNotDisturb=False)
+                                    notificationCount=0, phoneConnected=True, doNotDisturb=False,
+                                    systemLanguage=0)
         self.system_stats = dict(battery=73.4, batteryInDays=12.4, freeMemory=60000, solarIntensity=20)
         self.activity_info = dict(steps=6421, stepGoal=9000, distance=512300, calories=1650,
                                   floorsClimbed=7, floorsClimbedGoal=10, metersClimbed=21.0,
