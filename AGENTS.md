@@ -74,6 +74,16 @@ resources-{deu,fre,ita,pol,spa,swe}/ – Translated strings (6 languages, must s
 - Sub-second seconds via `onPartialUpdate()` using `dc.setClip()` to redraw only the seconds area.
 - Histogram data cached per-minute (`cachedHistogramData` / `lastHistogramMinute`) to avoid expensive `SensorHistory` iteration on every redraw.
 
+## CPU work
+
+`tools/profiling/README.md` explains how to measure CPU use and check that a change draws the same
+thing; `tools/profiling/LEARNINGS.md` records what is already known. In short:
+
+- On paths that run every update, use `if` with `==` rather than `switch`: a Monkey C `switch` calls
+  `equals()` once per case.
+- Never skip the full redraw while the watch is awake. It works in the simulator, not on watches.
+- Verify an optimisation with `tools/profiling/compare.py`, and update LEARNINGS.md.
+
 ## Key Conventions
 
 ### Device annotations & `monkey.jungle`

@@ -19,9 +19,10 @@ class WeatherDisplayHelper {
     hidden var _is24H as Boolean = false;
     hidden var _hourFormat as Number = 0;
 
-    // Cached weather condition string (invalidated by update())
+    // Cached weather condition string (reloaded when the condition or the watch language changes)
     hidden var _cachedConditionStr as String? = null;
     hidden var _cachedConditionIdx as Number = -1;
+    hidden var _cachedLanguage as Number = -1;
     hidden var _rain as Array? = null;
 
     // Cached sunrise/sunset formatted strings (invalidated by update(), which runs once per minute)
@@ -52,8 +53,11 @@ class WeatherDisplayHelper {
         _precipAmountUnit = precipAmountUnit;
         _is24H = is24H;
         _hourFormat = hourFormat;
-        _cachedConditionStr = null;
-        _cachedConditionIdx = -1;
+        var language = System.getDeviceSettings().systemLanguage as Number;
+        if (language != _cachedLanguage) {
+            _cachedLanguage = language;
+            _cachedConditionIdx = -1;
+        }
         _cachedSunriseStr = null;
         _cachedSunsetStr = null;
         _maxUvNext8h = null;
@@ -191,7 +195,7 @@ class WeatherDisplayHelper {
     function getUVIndex() as String {
         var ret = "";
         if (_w != null and (_w as StoredWeather).uvIndex != null) {
-            ret = (_w as StoredWeather).uvIndex.format("%d");
+            ret = Math.round((_w as StoredWeather).uvIndex).toNumber().format("%d");
         }
         return ret;
     }
@@ -224,7 +228,7 @@ class WeatherDisplayHelper {
         if (_maxUvNext8h == null) {
             var hf_data = Application.Storage.getValue("hourly_forecast") as Array?;
             var maxUv = maxUvIndexNext8h(hf_data, Time.now().value());
-            _maxUvNext8h = (maxUv != null) ? (maxUv as Float).format("%d") : "";
+            _maxUvNext8h = (maxUv != null) ? Math.round(maxUv as Float).toNumber().format("%d") : "";
         }
         return _maxUvNext8h as String;
     }

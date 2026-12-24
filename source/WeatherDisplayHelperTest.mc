@@ -113,3 +113,17 @@ function testFormatRainForecastKind2And3(logger as Test.Logger) as Boolean {
     if (!WeatherDisplayHelper.formatRainForecast([3, now + 3600, 0], now).equals("")) { return false; }
     return true;
 }
+
+// --- UV index is rounded, not cut off ---
+
+(:test)
+function testUvIndexIsRounded(logger as Test.Logger) as Boolean {
+    var w = new StoredWeather();
+    w.uvIndex = 5.9f;
+    Toybox.Application.Storage.setValue("hourly_forecast", [ makeUvEntry(Toybox.Time.now().value(), 6.7f) ]);
+    var helper = new WeatherDisplayHelper();
+    helper.update(w, null, "C", false, 0, 0, true, 0);
+    var ok = helper.getUVIndex().equals("6") && helper.getMaxUvIndexNext8h().equals("7");
+    Toybox.Application.Storage.deleteValue("hourly_forecast");
+    return ok;
+}
