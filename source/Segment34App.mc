@@ -4,6 +4,7 @@ import Toybox.Lang;
 import Toybox.Time;
 import Toybox.WatchUi;
 
+(:background)
 class Segment34App extends Application.AppBase {
     
     var mView;
