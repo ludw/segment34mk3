@@ -748,7 +748,7 @@ class DataHelper {
 
     function getSolarIntensityFormatted() as String {
         var stats = System.getSystemStats();
-        if (stats.solarIntensity != null) { return stats.solarIntensity.format("%d"); }
+        if (stats.solarIntensity != null) { return Math.max(stats.solarIntensity, 0).format("%d"); }
         return "";
     }
 
