@@ -175,3 +175,42 @@ function testCivilTwilightNorthernHemisphere(logger as Test.Logger) as Boolean {
     var dawn = 1000000 - (res[0] as Time.Moment).value();
     return dawn > 5426 && dawn < 5546;
 }
+
+// ── Next sun event ───────────────────────────────────────────────────────────
+
+// The next of sunrise (true) and sunset (false), seen at different times of a day
+(:test)
+function testNextEventThroughTheDay(logger as Test.Logger) as Boolean {
+    var rise = new Time.Moment(6 * 3600);
+    var set = new Time.Moment(18 * 3600);
+    var riseTomorrow = new Time.Moment(30 * 3600);
+    var setTomorrow = new Time.Moment(42 * 3600);
+    var early = getNextEvent(rise, set, riseTomorrow, setTomorrow, new Time.Moment(3 * 3600));
+    var noon = getNextEvent(rise, set, riseTomorrow, setTomorrow, new Time.Moment(12 * 3600));
+    var late = getNextEvent(rise, set, riseTomorrow, setTomorrow, new Time.Moment(21 * 3600));
+    return early[0].value() == rise.value() && early[1] == true
+        && noon[0].value() == set.value() && noon[1] == false
+        && late[0].value() == riseTomorrow.value() && late[1] == true
+        && getNextEvent(rise, null, riseTomorrow, setTomorrow, rise).size() == 0;
+}
+
+(:test)
+function testSunCalculationsNeedALocation(logger as Test.Logger) as Boolean {
+    var nowhere = new StoredWeather();
+    return getNextSunEvent(null).size() == 0 && getNextSunEvent(nowhere).size() == 0
+        && getNextCivilTwilightEvent(null).size() == 0 && getNextCivilTwilightEvent(nowhere).size() == 0
+        && getGoldenHour(null).size() == 0 && getGoldenHour(nowhere).size() == 0
+        && hoursToNextSunEvent(nowhere).equals("");
+}
+
+// Decimals only while the wait is under ten hours
+(:test)
+function testHoursToNextSunEvent(logger as Test.Logger) as Boolean {
+    var weather = TestPlaces.here();
+    var event = getNextSunEvent(weather);
+    var seconds = (event[0] as Time.Moment).value() - Time.now().value();
+    var shown = hoursToNextSunEvent(weather);
+    var hours = shown.toFloat();
+    return seconds >= 0 && hours > seconds / 3600.0 - 1.01 && hours < seconds / 3600.0 + 0.1
+        && (shown.find(".") != null) == (seconds < 36000);
+}

@@ -1,4 +1,7 @@
+import Toybox.Application;
+import Toybox.System;
 import Toybox.Test;
+import Toybox.Time;
 import Toybox.Lang;
 
 // Unit tests for WeatherDisplayHelper.maxUvIndexNext8h()
@@ -126,4 +129,136 @@ function testUvIndexIsRounded(logger as Test.Logger) as Boolean {
     var ok = helper.getUVIndex().equals("6") && helper.getMaxUvIndexNext8h().equals("7");
     Toybox.Application.Storage.deleteValue("hourly_forecast");
     return ok;
+}
+
+// --- Weather values as shown ---
+
+(:test)
+class DisplayFixture {
+    static function weather() as StoredWeather {
+        var w = new StoredWeather();
+        w.temperature = -3;
+        w.feelsLikeTemperature = -8.0f;
+        w.highTemperature = 2;
+        w.lowTemperature = -10;
+        w.condition = 4;
+        w.windBearing = 0;
+        w.windSpeed = 10.0f;
+        w.windGust = 15.0f;
+        w.precipitationChance = 100;
+        w.precipitationAmount = 2.0f;
+        w.relativeHumidity = 75;
+        w.uvIndex = 0.4f;
+        w.cityName = "are";
+        w.observationTimestamp = Time.now().value();
+        return w;
+    }
+
+    static function helper(w as StoredWeather?, error as String?, unit as String, showUnit as Boolean,
+                           windUnit as Number, precipUnit as Number) as WeatherDisplayHelper {
+        var helper = new WeatherDisplayHelper();
+        helper.update(w, error, unit, showUnit, windUnit, precipUnit, true, 0);
+        return helper;
+    }
+
+    static function check(logger as Test.Logger, helper as WeatherDisplayHelper, format as String, expected as String) as Boolean {
+        var shown = helper.getWeatherByFormat(format);
+        if (shown.equals(expected)) { return true; }
+        logger.debug(format + " gave " + shown + ", expected " + expected);
+        return false;
+    }
+}
+
+(:test)
+function testWeatherFormatInCelsius(logger as Test.Logger) as Boolean {
+    var helper = DisplayFixture.helper(DisplayFixture.weather(), null, "C", true, 0, 1);
+    // A north wind (bearing 0) is drawn as the arrow pointing south
+    return DisplayFixture.check(logger, helper, "t|f|l|w|g|p|r|h|u|n",
+        "-3C|-8C|2C/-10C|e10|15|100%|2.0|75%|0|ARE");
+}
+
+(:test)
+function testWeatherFormatInFahrenheitAndOtherUnits(logger as Test.Logger) as Boolean {
+    var helper = DisplayFixture.helper(DisplayFixture.weather(), null, "F", false, 1, 2); // km/h, inches
+    return DisplayFixture.check(logger, helper, "t f l w g r", "27 18 36/14 e36 54 0.08");
+}
+
+(:test)
+function testWeatherConditionTexts(logger as Test.Logger) as Boolean {
+    var w = DisplayFixture.weather();
+    var ok = DisplayFixture.check(logger, DisplayFixture.helper(w, null, "C", true, 0, 0), "c|s",
+        Application.loadResource(Rez.Strings.WEATHER_4) + "|SNOW");
+    w.condition = 99; // a condition this version does not know
+    ok = DisplayFixture.check(logger, DisplayFixture.helper(w, null, "C", true, 0, 0), "c|s",
+        Application.loadResource(Rez.Strings.WEATHER_53) + "|UNKNOWN") && ok;
+    // A service error takes the place of the condition
+    return DisplayFixture.check(logger, DisplayFixture.helper(w, "OM: ERROR 400", "C", true, 0, 0), "c|s",
+        "OM: ERROR 400|OM: ERROR 400") && ok;
+}
+
+(:test)
+function testWeatherFormatKeepsOtherCharacters(logger as Test.Logger) as Boolean {
+    var helper = DisplayFixture.helper(DisplayFixture.weather(), null, "C", true, 0, 0);
+    return DisplayFixture.check(logger, helper, "H:t, (p)!", "H:-3C, (100%)!");
+}
+
+(:test)
+function testWithoutWeatherNothingIsShown(logger as Test.Logger) as Boolean {
+    var ok = DisplayFixture.check(logger, DisplayFixture.helper(null, null, "C", true, 0, 0), "tfwgprhulcsno", "");
+    ok = DisplayFixture.check(logger, DisplayFixture.helper(new StoredWeather(), null, "C", true, 0, 0),
+        "tfwgprhulcsno", "") && ok;
+    var helper = DisplayFixture.helper(null, null, "C", true, 0, 0);
+    var now = Time.now();
+    return ok && helper.getHighTempFormatted().equals("") && helper.getLowTempFormatted().equals("")
+        && helper.getSunriseOrSunsetFormatted(35, 5, now).equals("")
+        && helper.getCivilTwilightFormatted(63, 5).equals("") && helper.getGoldenHourFormatted(72, 5).equals("")
+        && helper.getNextSunEventFormatted(5).equals("") && helper.getNextCivilTwilightEventFormatted(5).equals("");
+}
+
+(:test)
+function testWeatherLinesAreKeptUntilTheNextUpdate(logger as Test.Logger) as Boolean {
+    var w = DisplayFixture.weather();
+    var helper = DisplayFixture.helper(w, null, "C", true, 0, 0);
+    var first = helper.getWeatherLine(true, "t");
+    var second = helper.getWeatherLine(false, "h");
+    w.temperature = 20;
+    var ok = first.equals("-3C") && second.equals("75%") && helper.getWeatherLine(true, "t").equals("-3C");
+    helper.update(w, null, "C", true, 0, 0, true, 0);
+    return ok && helper.getWeatherLine(true, "t").equals("20C");
+}
+
+(:test)
+function testFullChanceOfRainFitsThreeDigits(logger as Test.Logger) as Boolean {
+    var helper = DisplayFixture.helper(DisplayFixture.weather(), null, "C", true, 0, 0);
+    return helper.getPrecipFormatted(3).equals("100") && helper.getPrecipFormatted(4).equals("100%");
+}
+
+// Temperature unit: the setting wins over the watch
+(:test)
+function testTemperatureUnitSetting(logger as Test.Logger) as Boolean {
+    var helper = new WeatherDisplayHelper();
+    var watch = System.getDeviceSettings().temperatureUnits == System.UNIT_METRIC ? "C" : "F";
+    return helper.getTempUnit(0).equals(watch) && helper.getTempUnit(1).equals("C") && helper.getTempUnit(2).equals("F");
+}
+
+// The sun fields for somewhere with a morning and an evening, in the order they happen
+(:test)
+function testSunFieldsAreInOrder(logger as Test.Logger) as Boolean {
+    var helper = DisplayFixture.helper(TestPlaces.here(), null, "C", true, 0, 0);
+    var times = [
+        helper.getCivilTwilightFormatted(63, 4),                       // dawn
+        helper.getSunriseOrSunsetFormatted(35, 4, Time.now()),         // sunrise
+        helper.getGoldenHourFormatted(72, 4),                          // morning golden hour ends
+        helper.getGoldenHourFormatted(73, 4),                          // evening golden hour starts
+        helper.getSunriseOrSunsetFormatted(36, 4, Time.now()),         // sunset
+        helper.getCivilTwilightFormatted(64, 4)                        // dusk
+    ];
+    for (var i = 0; i < times.size(); i++) {
+        if (times[i].length() != 4) { return false; }
+        if (i > 0 && times[i].toNumber() <= times[i - 1].toNumber()) {
+            logger.debug(times.toString());
+            return false;
+        }
+    }
+    return helper.getNextSunEventFormatted(5).length() == 5 && helper.getNextCivilTwilightEventFormatted(4).length() == 4;
 }
