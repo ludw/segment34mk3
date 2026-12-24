@@ -4,3 +4,4 @@ bin
 .vscode
 build_devices.sh
 release
+__pycache__/
