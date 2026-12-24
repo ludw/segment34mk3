@@ -2,6 +2,7 @@ import Toybox.Application;
 import Toybox.Background;
 import Toybox.Communications;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.Time;
 
 (:background)
@@ -25,11 +26,10 @@ class OpenMeteoService {
             "timeformat"      => "unixtime",
             "forecast_days"   => rainEnabled ? 4 : 2,
             "forecast_hours"  => 8,
-            "wind_speed_unit" => "ms"
+            "wind_speed_unit" => "ms",
+            // Without it the daily values cover a UTC day, not the local one.
+            "timezone"        => "auto"
         } as Dictionary;
-        if (rainEnabled) {
-            params["timezone"] = "auto";
-        }
         Communications.makeWebRequest(
             "https://api.open-meteo.com/v1/forecast",
             params,
@@ -57,7 +57,7 @@ class OpenMeteoService {
         var current = data.get("current") as Dictionary?;
         if (current != null) {
             var temp = current.get("temperature_2m");
-            if (temp != null) { cc_data["temperature"] = (temp as Float).toNumber(); }
+            if (temp != null) { cc_data["temperature"] = Math.round(temp as Float).toNumber(); }
             var feelsLike = current.get("apparent_temperature");
             if (feelsLike != null) { cc_data["feelsLikeTemperature"] = (feelsLike as Float).toFloat(); }
             var humidity = current.get("relative_humidity_2m");
@@ -106,7 +106,7 @@ class OpenMeteoService {
                     var tmp = {} as Dictionary;
                     var t = times[i] as Number;
                     tmp["forecastTime"] = t;
-                    if (temps   != null && temps[i]    != null) { tmp["temperature"]        = (temps[i]    as Float).toNumber(); }
+                    if (temps   != null && temps[i]    != null) { tmp["temperature"]        = Math.round(temps[i] as Float).toNumber(); }
                     if (popArr  != null && popArr[i]   != null) {
                         var p = popArr[i] as Number;
                         tmp["precipitationChance"] = p;
@@ -144,10 +144,10 @@ class OpenMeteoService {
             var maxArr = daily.get("temperature_2m_max") as Array?;
             var minArr = daily.get("temperature_2m_min") as Array?;
             if (maxArr != null && maxArr.size() > 0 && maxArr[0] != null) {
-                cc_data["highTemperature"] = (maxArr[0] as Float).toNumber();
+                cc_data["highTemperature"] = Math.round(maxArr[0] as Float).toNumber();
             }
             if (minArr != null && minArr.size() > 0 && minArr[0] != null) {
-                cc_data["lowTemperature"] = (minArr[0] as Float).toNumber();
+                cc_data["lowTemperature"] = Math.round(minArr[0] as Float).toNumber();
             }
             if (rf != null) {
                 var dTimes = daily.get("time") as Array?;
@@ -190,18 +190,19 @@ class OpenMeteoService {
         if (code == 45 || code == 48) { return 8; }   // Fog / Rime fog
         if (code == 51 || code == 53) { return 14; }  // Light/moderate drizzle → Light Rain
         if (code == 55) { return 3; }   // Dense drizzle → Rain
-        if (code == 56 || code == 57) { return 32; }  // Freezing drizzle → Freezing Rain
+        if (code == 56 || code == 57) { return 49; }  // Freezing drizzle → Freezing Rain
         if (code == 61) { return 14; }  // Slight rain → Light Rain
         if (code == 63) { return 3; }   // Moderate rain → Rain
         if (code == 65) { return 15; }  // Heavy rain → Heavy Rain
-        if (code == 66 || code == 67) { return 32; }  // Freezing rain
+        if (code == 66 || code == 67) { return 49; }  // Freezing rain
         if (code == 71) { return 16; }  // Slight snowfall → Light Snow
         if (code == 73) { return 4; }   // Moderate snowfall → Snow
         if (code == 75) { return 17; }  // Heavy snowfall → Heavy Snow
         if (code == 77) { return 16; }  // Snow grains → Light Snow
         if (code == 80 || code == 81) { return 11; }  // Rain showers → Scattered Showers
         if (code == 82) { return 15; }  // Violent rain showers → Heavy Rain
-        if (code == 85 || code == 86) { return 26; }  // Snow showers
+        if (code == 85) { return 16; }  // Slight snow showers → Light Snow
+        if (code == 86) { return 17; }  // Heavy snow showers → Heavy Snow
         if (code == 95) { return 6; }   // Thunderstorm
         if (code == 96 || code == 99) { return 6; }   // Thunderstorm with hail
         return 53; // Unknown

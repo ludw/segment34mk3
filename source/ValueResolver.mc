@@ -143,11 +143,12 @@ class ValueResolver {
     }
 
     function getValueByTypeWithUnit(complicationType as Number, width as Number) as String {
+        var value = getValueByType(complicationType, width);
         var unit = getUnitByType(complicationType);
-        if (unit.length() > 0) {
-            unit = " " + unit;
+        if (unit.length() > 0 && value.length() > 0) {
+            return value + " " + unit;
         }
-        return getValueByType(complicationType, width) + unit;
+        return value;
     }
 
     // Range-split if chain rather than a switch: a Monkey C switch calls equals() once

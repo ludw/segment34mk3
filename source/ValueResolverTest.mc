@@ -15,3 +15,19 @@ function testNonNumberFieldTypeShowsNothing(logger as Test.Logger) as Boolean {
     }
     return true;
 }
+
+// Stands in for activity data the watch does not have.
+(:test)
+class FixedCaloriesDataHelper extends DataHelper {
+    var calories as String;
+    function initialize(value as String) { DataHelper.initialize(); calories = value; }
+    function getCaloriesFormatted() as String { return calories; }
+}
+
+(:test)
+function testNoUnitWithoutAValue(logger as Test.Logger) as Boolean {
+    var none = new ValueResolver(new WeatherDisplayHelper(), new FixedCaloriesDataHelper(""));
+    var some = new ValueResolver(new WeatherDisplayHelper(), new FixedCaloriesDataHelper("123"));
+    return none.getValueByTypeWithUnit(10, 10).equals("")
+        && some.getValueByTypeWithUnit(10, 10).equals("123 KCAL");
+}

@@ -2,6 +2,7 @@ import Toybox.Application;
 import Toybox.Background;
 import Toybox.Communications;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.Time;
 import Toybox.Weather;
 
@@ -54,7 +55,7 @@ class OpenWeatherService {
         var main = data.get("main") as Dictionary?;
         if (main != null) {
             var temp = main.get("temp");
-            if (temp != null) { cc_data["temperature"] = (temp as Float).toNumber(); }
+            if (temp != null) { cc_data["temperature"] = Math.round(temp as Float).toNumber(); }
             var feelsLike = main.get("feels_like");
             if (feelsLike != null) { cc_data["feelsLikeTemperature"] = (feelsLike as Numeric).toFloat(); }
             var humidity = main.get("humidity");
@@ -149,7 +150,7 @@ class OpenWeatherService {
             var main = entry.get("main") as Dictionary?;
             if (main != null) {
                 var temp = main.get("temp");
-                if (temp != null) { tmp["temperature"] = (temp as Float).toNumber(); }
+                if (temp != null) { tmp["temperature"] = Math.round(temp as Float).toNumber(); }
             }
 
             var wind = entry.get("wind") as Dictionary?;
@@ -163,7 +164,7 @@ class OpenWeatherService {
             }
 
             var pop = entry.get("pop");
-            if (pop != null) { tmp["precipitationChance"] = ((pop as Float) * 100).toNumber(); }
+            if (pop != null) { tmp["precipitationChance"] = Math.round((pop as Float) * 100).toNumber(); }
 
             var rain = entry.get("rain") as Dictionary?;
             var snow = entry.get("snow") as Dictionary?;
@@ -197,11 +198,11 @@ class OpenWeatherService {
                     var tMax = fMain.get("temp_max");
                     var tMin = fMain.get("temp_min");
                     if (tMax != null) {
-                        var v = (tMax as Float).toNumber();
+                        var v = Math.round(tMax as Float).toNumber();
                         if (dailyHigh == null || v > (dailyHigh as Number)) { dailyHigh = v; }
                     }
                     if (tMin != null) {
-                        var v = (tMin as Float).toNumber();
+                        var v = Math.round(tMin as Float).toNumber();
                         if (dailyLow == null || v < (dailyLow as Number)) { dailyLow = v; }
                     }
                 }
@@ -210,7 +211,7 @@ class OpenWeatherService {
                 var dt = entry.get("dt");
                 var pop = entry.get("pop");
                 if (dt != null && pop != null) {
-                    rfDecided = (rf as RainForecast).feed(dt as Number, ((pop as Float) * 100).toNumber());
+                    rfDecided = (rf as RainForecast).feed(dt as Number, Math.round((pop as Float) * 100).toNumber());
                 }
             }
             if (i >= 7 && (rf == null || rfDecided)) {
@@ -245,19 +246,21 @@ class OpenWeatherService {
         if (owmCode == 500) { return 14; }   // Light rain
         if (owmCode == 501) { return 3; }    // Moderate rain
         if (owmCode >= 502 && owmCode <= 504) { return 15; } // Heavy rain
-        if (owmCode == 511) { return 32; }   // Freezing rain
+        if (owmCode == 511) { return 49; }   // Freezing rain
         if (owmCode >= 520 && owmCode < 600) { return 11; }  // Shower → scattered showers
         if (owmCode == 600) { return 16; }   // Light snow
         if (owmCode == 601) { return 4; }    // Snow
         if (owmCode == 602) { return 17; }   // Heavy snow
-        if (owmCode == 611 || owmCode == 612 || owmCode == 613) { return 33; } // Sleet
+        if (owmCode == 611 || owmCode == 612 || owmCode == 613) { return 50; } // Sleet
         if (owmCode == 615 || owmCode == 616) { return 21; } // Rain and snow
-        if (owmCode >= 620 && owmCode < 700) { return 26; }  // Snow showers
-        if (owmCode == 711) { return 39; }   // Smoke
+        if (owmCode == 620) { return 16; }   // Light shower snow
+        if (owmCode == 621) { return 4; }    // Shower snow
+        if (owmCode == 622) { return 17; }   // Heavy shower snow
+        if (owmCode == 711) { return 33; }   // Smoke
         if (owmCode == 721) { return 9; }    // Haze
         if (owmCode == 731 || owmCode == 751 || owmCode == 761) { return 35; } // Dust/sand
-        if (owmCode == 771) { return 37; }   // Squall
-        if (owmCode == 781) { return 50; }   // Tornado
+        if (owmCode == 771) { return 36; }   // Squall
+        if (owmCode == 781) { return 32; }   // Tornado
         if (owmCode >= 700 && owmCode < 800) { return 8; }   // Fog/mist (catch-all)
         if (owmCode == 800) { return 0; }    // Clear
         if (owmCode == 801 || owmCode == 802) { return 1; }  // Partly cloudy

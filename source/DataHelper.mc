@@ -224,7 +224,8 @@ class DataHelper {
         var twentyEightDaysAgoVal = Time.now().value() - (28 * 24 * 3600);
         var nowInfo = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var monthStartMoment = Time.Gregorian.moment({:year => nowInfo.year, :month => nowInfo.month, :day => 1, :hour => 0, :minute => 0, :second => 0});
-        var monthStartVal = monthStartMoment.value();
+        // Gregorian.moment() takes the date as UTC; the month starts at local midnight.
+        var monthStartVal = monthStartMoment.value() - System.getClockTime().timeZoneOffset;
         var runDist = 0;
         var bikeDist = 0;
         var swimDist = 0;
@@ -681,7 +682,7 @@ class DataHelper {
         var info = ActivityMonitor.getInfo();
         if (info.steps != null) {
             var steps = info.steps;
-            if (width >= 5 || (width == 4 && steps < 10000)) { return steps.format("%d"); }
+            if (width >= 5 || steps < 1000 || (width == 4 && steps < 10000)) { return steps.format("%d"); }
             return (steps / 1000).format("%d") + "K";
         }
         return "";
